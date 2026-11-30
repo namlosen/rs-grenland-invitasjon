@@ -41,10 +41,10 @@
     .brand img { width: 42px; height: 42px; border-radius: 10px; }
     .brand h1 { margin: 0; font-size: 1.15rem; line-height: 1.2; }
     .brand span { font-size: 0.8rem; color: var(--muted); }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 18px 48px; display: grid; gap: 18px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 18px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px; box-shadow: var(--shadow);
+      padding: 20px; box-shadow: var(--shadow); min-width: 0;
     }
     .gate-wrap { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px 16px; }
     .gate-card { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 14px; }
