@@ -245,12 +245,14 @@ button.chip.active { background: var(--primary); border-color: var(--primary); c
 /* Gate Screen */
 .gate-screen {
   min-height: 100dvh;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
 }
 .gate-card {
   width: 100%;
+  min-width: 0;
   max-width: 460px;
   background: var(--surface);
   border: 1px solid var(--border);
