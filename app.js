@@ -14,6 +14,10 @@
     recents: 'rs_grenland_recents_v1',
     theme: 'rs_grenland_theme_v1',
     textScale: 'rs_grenland_text_scale_v1',
+    regName: 'rs_grenland_registered_name_v1',
+    regUnit: 'rs_grenland_registered_unit_v1',
+    regAt: 'rs_grenland_registered_at_v1',
+    regIssue: 'rs_grenland_registered_issue_v1',
   };
 
   // Detect OS & device class accurately (including modern iPadOS reporting MacIntel + touch)
@@ -24,8 +28,20 @@
   const isAndroid = /Android/i.test(ua);
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
+  function detectPlatformInfo() {
+    const w = window.innerWidth || screen.width || 0;
+    const h = window.innerHeight || screen.height || 0;
+    const platform = isIPhone ? 'iPhone (iOS)' : isIPad ? 'iPad (iPadOS)' : isAndroid ? 'Android' : (/Mac/i.test(ua) ? 'Mac' : /Win/i.test(ua) ? 'Windows PC' : 'PC / Nettleser');
+    const deviceClass = isIPhone || (isAndroid && Math.min(w, h) < 640) ? 'Telefon' : (isIPad || (isAndroid && Math.min(w, h) >= 640)) ? 'Nettbrett' : (w < 640 ? 'Telefon' : w <= 1024 ? 'Nettbrett' : 'PC');
+    return { platform, deviceClass, viewport: `${w}x${h}` };
+  }
+
   const state = {
     token: '',
+    registeredName: '',
+    registeredUnit: '',
+    registeredAt: '',
+    registeredIssueNumber: 0,
     manifest: null,
     index: null,
     distTree: null,
@@ -167,7 +183,127 @@
     } catch { state.recents = []; }
     state.theme = localStorage.getItem(STORAGE_KEYS.theme) || 'system';
     state.textScale = localStorage.getItem(STORAGE_KEYS.textScale) || 'normal';
+    state.registeredName = (localStorage.getItem(STORAGE_KEYS.regName) || '').trim();
+    state.registeredUnit = (localStorage.getItem(STORAGE_KEYS.regUnit) || '').trim();
+    state.registeredAt = localStorage.getItem(STORAGE_KEYS.regAt) || '';
+    state.registeredIssueNumber = Number(localStorage.getItem(STORAGE_KEYS.regIssue) || '0') || 0;
     applyVisualPreferences();
+  }
+
+  function validateFullName(raw) {
+    const cleaned = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (cleaned.length < 4) return { ok: false, error: 'Skriv inn ditt fulle navn (minst fornavn og etternavn).' };
+    const parts = cleaned.split(' ').filter((p) => /[A-Za-zÆØÅæøå]{2,}/.test(p));
+    if (parts.length < 2) {
+      return { ok: false, error: 'Skriv inn både fornavn og etternavn (f.eks. Ola Nordmann).' };
+    }
+    return { ok: true, value: cleaned };
+  }
+
+  async function logAccessRegistration(fullName, unit) {
+    const info = detectPlatformInfo();
+    const nowIso = new Date().toISOString();
+    const ver = state.manifest?.appVersionName || '1.7.0';
+    const payload = {
+      fullName,
+      unit: unit || '',
+      event: 'access',
+      platform: info.platform,
+      deviceClass: info.deviceClass,
+      viewport: info.viewport,
+      appVersion: ver,
+      timestamp: nowIso,
+    };
+    const title = `[RS-LOGG] ${fullName} • ${info.platform}`;
+    const body = [
+      `### Registrert tilgang til RS Grenland`,
+      `- **Fullt navn:** ${fullName}`,
+      unit ? `- **Lag / BID:** ${unit}` : null,
+      `- **Plattform:** ${info.platform} (${info.deviceClass}, ${info.viewport})`,
+      `- **Appversjon:** v${ver}`,
+      `- **Tidspunkt (UTC):** ${nowIso}`,
+      '',
+      `<!-- RS_LOG_JSON ${JSON.stringify(payload)} -->`,
+    ].filter((x) => x !== null).join('\n');
+
+    async function postIssue(withLabels) {
+      const reqBody = withLabels ? { title, body, labels: ['brukerlogg'] } : { title, body };
+      return fetch(`${API_BASE}/issues`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${state.token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(reqBody),
+      });
+    }
+
+    let res = await postIssue(true);
+    if (res.status === 422) {
+      res = await postIssue(false);
+    }
+    if (res.status === 401 || res.status === 403 || res.status === 404) {
+      throw new Error('Invitasjonsnøkkelen mangler loggtilgang (Issues: Read and write på rs-grenland). Kontakt administrator for oppdatert QR-kode.');
+    }
+    if (!res.ok) {
+      throw new Error(`Kunne ikke registrere tilgang (HTTP ${res.status}). Prøv igjen.`);
+    }
+    const created = await res.json();
+    state.registeredName = fullName;
+    state.registeredUnit = unit || '';
+    state.registeredAt = nowIso;
+    state.registeredIssueNumber = created.number || 0;
+    localStorage.setItem(STORAGE_KEYS.regName, state.registeredName);
+    localStorage.setItem(STORAGE_KEYS.regUnit, state.registeredUnit);
+    localStorage.setItem(STORAGE_KEYS.regAt, state.registeredAt);
+    localStorage.setItem(STORAGE_KEYS.regIssue, String(state.registeredIssueNumber));
+    return created;
+  }
+
+  async function logApkDownloadEvent() {
+    if (!state.token || !state.registeredName) return;
+    const info = detectPlatformInfo();
+    const nowIso = new Date().toISOString();
+    const ver = state.manifest?.appVersionName || '1.7.0';
+    const ev = {
+      event: 'apk_download',
+      fullName: state.registeredName,
+      unit: state.registeredUnit || '',
+      platform: info.platform,
+      deviceClass: info.deviceClass,
+      appVersion: ver,
+      timestamp: nowIso,
+    };
+    const commentBody = `**APK lastet ned:** \`Rutinesamling-Grenland.apk\` (v${ver}) på ${info.platform} (${nowIso})\n\n<!-- RS_EVENT_JSON ${JSON.stringify(ev)} -->`;
+    try {
+      if (state.registeredIssueNumber > 0) {
+        const res = await fetch(`${API_BASE}/issues/${state.registeredIssueNumber}/comments`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${state.token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ body: commentBody }),
+        });
+        if (res.ok) return;
+      }
+      // Fallback: log as standalone issue if original issue number is missing
+      await fetch(`${API_BASE}/issues`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${state.token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          title: `[RS-LOGG] ${state.registeredName} • ${info.platform} (APK v${ver})`,
+          body: `${commentBody}\n\n<!-- RS_LOG_JSON ${JSON.stringify({ ...ev, event: 'apk_download', viewport: info.viewport })} -->`,
+          labels: ['brukerlogg'],
+        }),
+      });
+    } catch { /* never block verified APK save if secondary log comment fails */ }
   }
 
   function applyVisualPreferences() {
@@ -447,6 +583,7 @@
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
 
+      logApkDownloadEvent();
       updateProgress(totalBytes, `Ferdig! Åpne «${manifest.apkFile || 'Rutinesamling-Grenland.apk'}» for å installere.`);
       showToast('APK lastet ned og SHA-256-verifisert!');
     } catch (err) {
@@ -715,99 +852,98 @@
     canvas.height = H;
     const ctx = canvas.getContext('2d');
 
-    // Background
-    ctx.fillStyle = '#F4F7FB';
-    ctx.fillRect(0, 0, W, H);
+    const drawPoster = (emblemImg) => {
+      ctx.fillStyle = '#F4F7FB';
+      ctx.fillRect(0, 0, W, H);
 
-    // Top Navy Banner
-    const grad = ctx.createLinearGradient(0, 0, W, 330);
-    grad.addColorStop(0, '#0F3460');
-    grad.addColorStop(1, '#164E63');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, 320);
+      const grad = ctx.createLinearGradient(0, 0, W, 330);
+      grad.addColorStop(0, '#0A355F');
+      grad.addColorStop(1, '#124670');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, 330);
 
-    // Shield emblem
-    ctx.save();
-    ctx.translate(W / 2, 108);
-    ctx.beginPath();
-    ctx.moveTo(0, -54);
-    ctx.lineTo(48, -38);
-    ctx.lineTo(48, 8);
-    ctx.bezierCurveTo(48, 42, 20, 56, 0, 66);
-    ctx.bezierCurveTo(-20, 56, -48, 42, -48, 8);
-    ctx.lineTo(-48, -38);
-    ctx.closePath();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fill();
-    ctx.restore();
+      // Draw crisp Norwegian Riksløven shield emblem
+      if (emblemImg) {
+        ctx.save();
+        roundRect(ctx, W / 2 - 68, 34, 136, 136, 30);
+        ctx.clip();
+        ctx.drawImage(emblemImg, W / 2 - 68, 34, 136, 136);
+        ctx.restore();
+        ctx.strokeStyle = 'rgba(242,201,76,0.55)';
+        ctx.lineWidth = 3;
+        roundRect(ctx, W / 2 - 68, 34, 136, 136, 30);
+        ctx.stroke();
+      }
 
-    // Header text
-    ctx.fillStyle = '#FFFFFF';
-    ctx.textAlign = 'center';
-    ctx.font = '700 54px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('RS Grenland', W / 2, 232);
-    ctx.fillStyle = 'rgba(255,255,255,0.88)';
-    ctx.font = '500 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('Privat invitasjon  •  Patruljeseksjonen', W / 2, 278);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.font = '700 54px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('RS Grenland', W / 2, 238);
+      ctx.fillStyle = 'rgba(255,255,255,0.90)';
+      ctx.font = '500 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('Privat invitasjon  •  Patruljeseksjonen', W / 2, 286);
 
-    // White QR Card
-    const cardX = 110;
-    const cardY = 365;
-    const cardW = W - 220;
-    const cardH = 820;
-    ctx.fillStyle = '#FFFFFF';
-    roundRect(ctx, cardX, cardY, cardW, cardH, 36);
-    ctx.fill();
-    ctx.strokeStyle = '#D7E0EC';
-    ctx.lineWidth = 3;
-    ctx.stroke();
+      const cardX = 110;
+      const cardY = 370;
+      const cardW = W - 220;
+      const cardH = 815;
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, cardX, cardY, cardW, cardH, 36);
+      ctx.fill();
+      ctx.strokeStyle = '#D7E0EC';
+      ctx.lineWidth = 3;
+      ctx.stroke();
 
-    // Draw crisp QR modules
-    const qrBox = 640;
-    const border = 3;
-    const cell = Math.floor(qrBox / (count + border * 2));
-    const actualQr = cell * (count + border * 2);
-    const qx = Math.floor((W - actualQr) / 2);
-    const qy = cardY + 56;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(qx, qy, actualQr, actualQr);
-    ctx.fillStyle = '#0F172A';
-    for (let r = 0; r < count; r++) {
-      for (let c = 0; c < count; c++) {
-        if (qr.isDark(r, c)) {
-          ctx.fillRect(qx + (c + border) * cell, qy + (r + border) * cell, cell, cell);
+      const qrBox = 635;
+      const border = 3;
+      const cell = Math.floor(qrBox / (count + border * 2));
+      const actualQr = cell * (count + border * 2);
+      const qx = Math.floor((W - actualQr) / 2);
+      const qy = cardY + 52;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(qx, qy, actualQr, actualQr);
+      ctx.fillStyle = '#0F172A';
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect(qx + (c + border) * cell, qy + (r + border) * cell, cell, cell);
+          }
         }
       }
-    }
 
-    ctx.fillStyle = '#0F3460';
-    ctx.font = '700 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('Skann med mobilkameraet', W / 2, cardY + cardH - 72);
-    ctx.fillStyle = '#475569';
-    ctx.font = '500 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('iPhone / iPad  •  Android  •  Nettbrett  •  PC', W / 2, cardY + cardH - 32);
+      ctx.fillStyle = '#0A355F';
+      ctx.font = '700 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('Skann med mobilkameraet', W / 2, cardY + cardH - 72);
+      ctx.fillStyle = '#475569';
+      ctx.font = '500 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('iPhone / iPad  •  Android  •  Nettbrett  •  PC', W / 2, cardY + cardH - 30);
 
-    // Bottom instructions
-    ctx.fillStyle = '#0F172A';
-    ctx.font = '600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('Android: Last ned APK direkte + 1-trykks trådløs oppdatering', W / 2, 1255);
-    ctx.fillText('iPhone / iPad / PC: Åpnes direkte som offline app (Legg til på Hjem-skjerm)', W / 2, 1300);
-    ctx.fillStyle = '#64748B';
-    ctx.font = '500 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('Inneholder skrivebeskyttet invitasjonsnøkkel • Kun for intern deling i seksjonen', W / 2, 1368);
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('1. Skann QR-koden og skriv inn ditt fulle navn', W / 2, 1255);
+      ctx.fillText('2. Android: Last ned APK  •  iPhone/iPad/PC: Åpnes direkte som offline-app', W / 2, 1300);
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('Privat tilgangsinvitasjon • Kun for intern deling på Patruljeseksjonen', W / 2, 1368);
 
-    canvas.toBlob((blob) => {
-      if (!blob) return;
-      const u = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = u;
-      a.download = 'RS-Grenland-Privat-Invitasjon-QR.png';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(u), 30000);
-      showToast('QR-invitasjonskort lastet ned som PNG!');
-    }, 'image/png');
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = u;
+        a.download = 'RS-Grenland-Privat-Invitasjon-QR.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 30000);
+        showToast('QR-invitasjonskort med Riksløven lastet ned som PNG!');
+      }, 'image/png');
+    };
+
+    const img = new Image();
+    img.onload = () => drawPoster(img);
+    img.onerror = () => drawPoster(null);
+    img.src = 'icon.png';
   }
 
   function roundRect(ctx, x, y, w, h, r) {
@@ -1312,6 +1448,7 @@
         <section class="card">
           <div class="section-head"><h2>Android-app &amp; trådløs oppdatering</h2></div>
           <div class="kv-list" style="margin-bottom:14px;">
+            <div class="kv-row"><span class="muted">Registrert bruker</span><strong>${escapeHtml(state.registeredName || '–')}${state.registeredUnit ? ` (${escapeHtml(state.registeredUnit)})` : ''}</strong></div>
             <div class="kv-row"><span class="muted">Appversjon</span><strong>v${ver}</strong></div>
             <div class="kv-row"><span class="muted">Innholdsversjon</span><strong>${escapeHtml(state.index?.version || '–')}</strong></div>
             <div class="kv-row"><span class="muted">Offline-innhold</span><strong>${(state.index?.routines || []).length} rutiner • ${getAllUniqueAttachments().length} vedlegg</strong></div>
@@ -1471,12 +1608,19 @@
     if (logoutBtn) {
       logoutBtn.addEventListener('click', async () => {
         localStorage.removeItem(STORAGE_KEYS.token);
+        localStorage.removeItem(STORAGE_KEYS.regName);
+        localStorage.removeItem(STORAGE_KEYS.regUnit);
+        localStorage.removeItem(STORAGE_KEYS.regAt);
+        localStorage.removeItem(STORAGE_KEYS.regIssue);
         await idbClearAll();
         state.token = '';
+        state.registeredName = '';
+        state.registeredUnit = '';
+        state.registeredAt = '';
+        state.registeredIssueNumber = 0;
         state.index = null;
         state.manifest = null;
-        document.getElementById('app-shell').classList.add('hidden');
-        document.getElementById('gate-view').classList.remove('hidden');
+        showGate();
         showToast('Tilgangsnøkkel og lokale data er slettet.');
       });
     }
@@ -1576,7 +1720,7 @@
     const token = extractTokenFromInput(input.value);
     errBox.classList.add('hidden');
     if (!token) {
-      errBox.textContent = 'Lim inn en gyldig lesetoken eller invitasjonslenke.';
+      errBox.textContent = 'Lim inn en gyldig invitasjonslenke eller tilgangsnøkkel.';
       errBox.classList.remove('hidden');
       return;
     }
@@ -1585,8 +1729,7 @@
     try {
       await syncFromPrivateRepo(token);
       input.value = '';
-      showAppShell();
-      showToast('Privat invitasjon aktivert!');
+      enterAfterAuth();
     } catch (err) {
       errBox.textContent = err.message || 'Kunne ikke verifisere tilgangsnøkkelen.';
       errBox.classList.remove('hidden');
@@ -1596,9 +1739,59 @@
     }
   });
 
+  // Mandatory Full Name Registration Gate handler
+  document.getElementById('name-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nameInput = document.getElementById('full-name-input');
+    const unitInput = document.getElementById('unit-input');
+    const errBox = document.getElementById('name-error');
+    const btn = document.getElementById('name-submit');
+    errBox.classList.add('hidden');
+
+    const check = validateFullName(nameInput.value);
+    if (!check.ok) {
+      errBox.textContent = check.error;
+      errBox.classList.remove('hidden');
+      nameInput.focus();
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Registrerer tilgang…';
+    try {
+      await logAccessRegistration(check.value, unitInput.value.trim());
+      showAppShell();
+      showToast(`Velkommen, ${check.value}! Lagret offline på enheten.`);
+    } catch (err) {
+      errBox.textContent = err.message || 'Kunne ikke registrere navnet ditt. Sjekk internettforbindelsen og prøv igjen.';
+      errBox.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Registrer og åpne RS Grenland';
+    }
+  });
+
+  function enterAfterAuth() {
+    if (!state.registeredName) {
+      showNameGate();
+    } else {
+      showAppShell();
+    }
+  }
+
+  function showNameGate() {
+    document.getElementById('boot-loader').classList.add('hidden');
+    document.getElementById('gate-view').classList.add('hidden');
+    document.getElementById('app-shell').classList.add('hidden');
+    document.getElementById('name-gate-view').classList.remove('hidden');
+    const input = document.getElementById('full-name-input');
+    if (input) setTimeout(() => input.focus(), 60);
+  }
+
   function showAppShell() {
     document.getElementById('boot-loader').classList.add('hidden');
     document.getElementById('gate-view').classList.add('hidden');
+    document.getElementById('name-gate-view').classList.add('hidden');
     document.getElementById('app-shell').classList.remove('hidden');
     render();
   }
@@ -1606,6 +1799,7 @@
   function showGate(errorMsg = '') {
     document.getElementById('boot-loader').classList.add('hidden');
     document.getElementById('app-shell').classList.add('hidden');
+    document.getElementById('name-gate-view').classList.add('hidden');
     document.getElementById('gate-view').classList.remove('hidden');
     const errBox = document.getElementById('gate-error');
     if (errorMsg) {
@@ -1631,8 +1825,7 @@
       document.getElementById('boot-status').textContent = 'Aktiverer privat QR-invitasjon…';
       try {
         await syncFromPrivateRepo(hashToken);
-        showAppShell();
-        showToast('Velkommen til RS Grenland! Lagret offline på enheten.');
+        enterAfterAuth();
         return;
       } catch (err) {
         showGate(err.message || 'QR-invitasjonen har en ugyldig eller utløpt tilgangsnøkkel.');
@@ -1660,11 +1853,10 @@
       state.manifest = cachedManifest;
       state.distTree = cachedDistTree;
       state.mainTree = cachedMainTree;
-      showAppShell();
-      // Silent background refresh when online
+      enterAfterAuth();
       if (navigator.onLine) {
         syncFromPrivateRepo(savedToken, { silent: true }).then((ok) => {
-          if (ok) render();
+          if (ok && state.registeredName) render();
         });
       }
       return;
@@ -1674,7 +1866,7 @@
     document.getElementById('boot-status').textContent = 'Laster rutinesamling…';
     try {
       await syncFromPrivateRepo(savedToken);
-      showAppShell();
+      enterAfterAuth();
     } catch (err) {
       showGate(err.message || 'Kunne ikke laste data. Sjekk internettforbindelsen.');
     }

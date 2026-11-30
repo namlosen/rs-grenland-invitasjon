@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rs-grenland-shell-v1';
+const CACHE_NAME = 'rs-grenland-shell-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,7 @@ const SHELL_ASSETS = [
   './app.js',
   './qr.js',
   './manifest.webmanifest',
-  './icon.svg',
+  './icon.png',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
@@ -30,7 +30,6 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Aldri mellomlagre autentiserte GitHub API-kall i SW-cache (håndteres i appens IndexedDB)
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(

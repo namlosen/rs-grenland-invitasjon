@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <meta name="theme-color" content="#0F3460" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0A355F" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -12,16 +12,16 @@
   <meta name="apple-mobile-web-app-title" content="RS Grenland" />
   <title>RS Grenland – Privat invitasjon</title>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- LÅST INVITASJONSSKJERM (vises når ingen gyldig lesetoken finnes lokalt eller i QR-lenken) -->
+  <!-- 1. LÅST INVITASJONSSKJERM (vises kun hvis noen åpner siden UTEN QR-kode) -->
   <main id="gate-view" class="gate-screen hidden" aria-label="Privat invitasjon">
     <section class="gate-card">
       <div class="gate-brand">
-        <img src="icon.svg" alt="" class="gate-logo" width="60" height="60" />
+        <img src="icon.png" alt="RS Grenland Riksløven" class="gate-logo" width="60" height="60" />
         <div>
           <h1>RS Grenland</h1>
           <p class="muted">Privat invitasjon • Patruljeseksjonen</p>
@@ -29,8 +29,8 @@
       </div>
 
       <p class="gate-desc">
-        Denne portalen krever en gyldig <strong>privat invitasjons-QR</strong> eller en skrivebeskyttet tilgangsnøkkel.
-        Ingen rutiner eller filer er tilgjengelige uten gyldig invitasjon.
+        Skann den private <strong>invitasjons-QR-koden</strong> fra Patruljeseksjonen for direkte tilgang – uten å skrive passord eller nøkkel.
+        Har du mottatt en invitasjonslenke, kan du lime den inn under.
       </p>
 
       <div class="device-pill-row" aria-label="Støttede plattformer">
@@ -41,12 +41,12 @@
       </div>
 
       <form id="gate-form" class="gate-form" autocomplete="off">
-        <label for="token-input" class="field-label">Tilgangsnøkkel eller invitasjonslenke</label>
+        <label for="token-input" class="field-label">Invitasjonslenke eller tilgangsnøkkel</label>
         <input
           id="token-input"
           type="password"
           class="text-input"
-          placeholder="github_pat_… eller lim inn invitasjonslenke"
+          placeholder="Lim inn invitasjonslenke eller nøkkel…"
           autocomplete="new-password"
           required
           spellcheck="false"
@@ -59,7 +59,67 @@
       <div id="gate-error" class="alert alert-error hidden" role="alert"></div>
 
       <p class="gate-footnote">
-        Tilgangsnøkkelen brukes kun kryptert mot privat lagring fra nettleseren din og sendes aldri til noen tredjepartsserver.
+        Tilgangsnøkkelen behandles kun kryptert mot privat lagring fra nettleseren din.
+      </p>
+    </section>
+  </main>
+
+  <!-- 2. OBLIGATORISK FULLT NAVN-REGISTRERING (vises rett etter QR-skann!) -->
+  <main id="name-gate-view" class="gate-screen hidden" aria-label="Registrer fullt navn for tilgang">
+    <section class="gate-card">
+      <div class="gate-brand">
+        <img src="icon.png" alt="RS Grenland Riksløven" class="gate-logo" width="60" height="60" />
+        <div>
+          <h1>Velkommen til RS Grenland</h1>
+          <p class="muted">Patruljeseksjonen • Grenland politistasjon</p>
+        </div>
+      </div>
+
+      <div class="alert alert-success">
+        ✓ Privat QR-invitasjon bekreftet!
+      </div>
+
+      <p class="gate-desc">
+        For å laste ned og få tilgang til appen må du registrere ditt <strong>fulle navn</strong>, slik at ansvarlig har oversikt over hvilke kollegaer i seksjonen som har tilgang.
+      </p>
+
+      <form id="name-form" class="gate-form" autocomplete="on">
+        <div>
+          <label for="full-name-input" class="field-label">Fullt navn (fornavn og etternavn) *</label>
+          <input
+            id="full-name-input"
+            type="text"
+            class="text-input"
+            placeholder="F.eks. Ola Nordmann"
+            autocomplete="name"
+            required
+            minlength="4"
+            maxlength="80"
+            style="margin-top:6px;"
+          />
+        </div>
+
+        <div>
+          <label for="unit-input" class="field-label">Tjenestenummer / patruljelag (valgfritt)</label>
+          <input
+            id="unit-input"
+            type="text"
+            class="text-input"
+            placeholder="F.eks. Lag 2 / BID"
+            maxlength="40"
+            style="margin-top:6px;"
+          />
+        </div>
+
+        <button id="name-submit" type="submit" class="btn btn-primary btn-full" style="margin-top:4px;">
+          Registrer og åpne RS Grenland
+        </button>
+      </form>
+
+      <div id="name-error" class="alert alert-error hidden" role="alert"></div>
+
+      <p class="gate-footnote">
+        Navn, plattform og tidspunkt logges kun i seksjonens interne administrasjonsoversikt. Du trenger bare å fylle ut dette én gang på denne enheten.
       </p>
     </section>
   </main>
@@ -67,7 +127,7 @@
   <!-- LASTER-OVERLEGG -->
   <div id="boot-loader" class="boot-loader" aria-live="polite">
     <div class="boot-box">
-      <img src="icon.svg" alt="" width="56" height="56" />
+      <img src="icon.png" alt="" width="60" height="60" style="border-radius:14px;" />
       <div class="spinner" aria-hidden="true"></div>
       <p id="boot-status">Verifiserer privat invitasjon…</p>
     </div>
@@ -75,11 +135,10 @@
 
   <!-- HOVEDAPP (responsiv for Telefon, Nettbrett og PC) -->
   <div id="app-shell" class="app-shell hidden">
-    <!-- FAST SIDEMENY (PC > 1024px, og skuff på Nettbrett 640-1024px) -->
     <aside id="sidebar" class="sidebar" aria-label="Hovedmeny">
       <div class="sidebar-header">
         <div class="brand-row">
-          <img src="icon.svg" alt="" width="40" height="40" class="brand-icon" />
+          <img src="icon.png" alt="" width="40" height="40" class="brand-icon" />
           <div class="brand-text">
             <strong>RS Grenland</strong>
             <span id="sidebar-subtitle">Patruljeseksjonen</span>
@@ -103,7 +162,7 @@
       <nav class="sidebar-nav" aria-label="Seksjoner">
         <button class="nav-link" data-nav="home" type="button">
           <span class="nav-ico" aria-hidden="true">🏠</span>
-          <span>Hjem &amp; installasjon</span>
+          <span>Hjem &amp; nedlasting</span>
         </button>
         <button class="nav-link" data-nav="browse" type="button">
           <span class="nav-ico" aria-hidden="true">📚</span>
@@ -134,7 +193,7 @@
           Del privat QR-invitasjon
         </button>
         <div class="sidebar-meta">
-          <span id="sidebar-version">v1.6.0</span>
+          <span id="sidebar-version">v1.7.0</span>
           <span id="sidebar-offline-badge" class="status-dot">Offline klar</span>
         </div>
       </div>
@@ -142,7 +201,6 @@
 
     <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
 
-    <!-- HOVEDKOLONNE -->
     <div class="main-column">
       <header class="topbar">
         <div class="topbar-left">
@@ -153,7 +211,7 @@
             ←
           </button>
           <div class="topbar-title-wrap">
-            <img src="icon.svg" alt="" width="30" height="30" class="brand-icon phone-only" />
+            <img src="icon.png" alt="" width="32" height="32" class="brand-icon phone-only" />
             <div>
               <div id="topbar-title" class="topbar-title">RS Grenland</div>
               <div id="topbar-subtitle" class="topbar-subtitle">Patruljeseksjonen • Grenland politistasjon</div>
@@ -176,7 +234,6 @@
 
       <main id="content-area" class="content-area" tabindex="-1"></main>
 
-      <!-- BUNNMENY FOR TELEFON (< 640px) -->
       <nav class="bottom-nav" aria-label="Mobilnavigasjon">
         <button class="bottom-nav-item" data-nav="home" type="button">
           <span class="b-ico" aria-hidden="true">🏠</span>
@@ -202,13 +259,13 @@
     </div>
   </div>
 
-  <!-- DELBAR PRIVAT QR-INVITASJON (native <dialog> + utskriftsvennlig) -->
+  <!-- DELBAR PRIVAT QR-INVITASJON -->
   <dialog id="qr-dialog" class="modal-dialog" aria-labelledby="qr-dialog-title">
     <div class="modal-card">
       <div class="modal-header">
         <div>
           <h2 id="qr-dialog-title">Privat QR-invitasjon</h2>
-          <p class="muted text-sm">Inneholder skrivebeskyttet tilgangsnøkkel – kun for Patruljeseksjonen</p>
+          <p class="muted text-sm">Skann for direkte tilgang (kun fullt navn kreves) – for Patruljeseksjonen</p>
         </div>
         <button id="qr-close-btn" class="icon-btn" type="button" aria-label="Lukk">✕</button>
       </div>
@@ -230,12 +287,11 @@
       </div>
 
       <p class="modal-note">
-        Tilgangsnøkkelen ligger kun i URL-fragmentet (<code>#t=…</code>), sendes aldri til servere og fjernes fra adressefeltet med én gang mottakeren åpner lenken.
+        Tilgangsnøkkelen ligger kun i URL-fragmentet (<code>#t=…</code>), sendes aldri til servere og fjernes automatisk fra adressefeltet ved åpning.
       </p>
     </div>
   </dialog>
 
-  <!-- TOAST -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="qr.js"></script>
