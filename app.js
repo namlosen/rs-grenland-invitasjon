@@ -216,7 +216,7 @@
     };
     const title = `[RS-LOGG] ${fullName} • ${info.platform}`;
     const body = [
-      `### Registrert tilgang til RS Grenland`,
+      `### Registrert tilgang til Patruljeappen`,
       `- **Fullt navn:** ${fullName}`,
       unit ? `- **Lag / BID:** ${unit}` : null,
       `- **Plattform:** ${info.platform} (${info.deviceClass}, ${info.viewport})`,
@@ -878,7 +878,7 @@
       ctx.fillStyle = '#FFFFFF';
       ctx.textAlign = 'center';
       ctx.font = '700 54px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('RS Grenland', W / 2, 238);
+      ctx.fillText('Patruljeappen', W / 2, 238);
       ctx.fillStyle = 'rgba(255,255,255,0.90)';
       ctx.font = '500 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText('Privat invitasjon  •  Patruljeseksjonen', W / 2, 286);
@@ -1047,7 +1047,7 @@
         <section class="hero-card">
           <div class="hero-top">
             <div>
-              <h2 class="hero-title">Installer RS Grenland på Android (v${ver})</h2>
+              <h2 class="hero-title">Installer Patruljeappen på Android (v${ver})</h2>
               <p class="hero-desc">
                 Privat invitasjon bekreftet! Last ned den signerte Android-appen direkte (${apkSize}) og aktiver sømløs trådløs oppdatering med ett trykk – eller bruk alle ${routineCount} rutiner rett her i nettleseren.
               </p>
@@ -1078,7 +1078,7 @@
           <section class="hero-card">
             <div class="hero-top">
               <div>
-                <h2 class="hero-title">RS Grenland er installert på ${isIPad ? 'iPad' : 'iPhone'}</h2>
+                <h2 class="hero-title">Patruljeappen er installert på ${isIPad ? 'iPad' : 'iPhone'}</h2>
                 <p class="hero-desc">
                   Alle ${routineCount} rutiner og ${attCount} vedlegg er synkronisert (v${ver}) og tilgjengelige offline. PDF-skjemaer kan fylles ut og signeres med Apple Merking (Markup).
                 </p>
@@ -1091,9 +1091,9 @@
         <section class="hero-card">
           <div class="hero-top">
             <div>
-              <h2 class="hero-title">Installer RS Grenland på ${isIPad ? 'iPad' : 'iPhone'}</h2>
+              <h2 class="hero-title">Installer Patruljeappen på ${isIPad ? 'iPad' : 'iPhone'}</h2>
               <p class="hero-desc">
-                Privat invitasjon bekreftet! På iOS kjører RS Grenland som fullskjerm offline-app med alle ${routineCount} rutiner og ${attCount} skjemaer/vedlegg – uten App Store.
+                Privat invitasjon bekreftet! På iOS kjører Patruljeappen som fullskjerm offline-app med alle ${routineCount} rutiner og ${attCount} skjemaer/vedlegg – uten App Store.
               </p>
             </div>
             <span class="chip">iOS / Safari klar</span>
@@ -1101,7 +1101,7 @@
           <div class="ios-steps">
             <div class="ios-step"><strong>1. Trykk Del (⬆)</strong>Nederst (eller øverst på iPad) i Safari-verktøylinjen.</div>
             <div class="ios-step"><strong>2. Legg til på Hjem-skjerm</strong>Velg «Legg til på Hjem-skjerm» og trykk «Legg til».</div>
-            <div class="ios-step"><strong>3. Åpne offline</strong>Åpne RS Grenland-ikonet – nøkkelen og rutinene er lagret lokalt!</div>
+            <div class="ios-step"><strong>3. Åpne offline</strong>Åpne Patruljeappen-ikonet – nøkkelen og rutinene er lagret lokalt!</div>
           </div>
           <div class="hero-actions">
             <button class="btn btn-primary" type="button" data-nav-jump="browse">📚 Åpne alle ${routineCount} rutiner nå</button>
@@ -1115,7 +1115,7 @@
       <section class="hero-card">
         <div class="hero-top">
           <div>
-            <h2 class="hero-title">RS Grenland – Klar for PC, nettbrett, iOS og Android (v${ver})</h2>
+            <h2 class="hero-title">Patruljeappen – Klar for PC, nettbrett, iOS og Android (v${ver})</h2>
             <p class="hero-desc">
               Alle ${routineCount} rutiner og ${attCount} vedlegg er synkronisert offline i nettleseren din. Du kan også laste ned den signerte Android-appen (${apkSize}) eller åpne en utskriftsvennlig privat QR-invitasjon for kollegaer på patruljeseksjonen.
             </p>
@@ -1513,7 +1513,7 @@
     });
 
     if (view === 'home') {
-      titleEl.textContent = 'RS Grenland';
+      titleEl.textContent = 'Patruljeappen';
       subEl.textContent = state.index?.subtitle || 'Patruljeseksjonen • Grenland politistasjon';
       content.innerHTML = renderHomeView();
     } else if (view === 'browse') {
@@ -1523,12 +1523,12 @@
     } else if (view === 'category') {
       const cat = (state.index?.categories || []).find((c) => c.id === id);
       titleEl.textContent = cat?.title || 'Kategori';
-      subEl.textContent = 'RS Grenland';
+      subEl.textContent = 'Patruljeappen';
       content.innerHTML = renderCategoryView(id);
     } else if (view === 'routine') {
       const r = (state.index?.routines || []).find((x) => x.id === id);
       titleEl.textContent = r?.title || 'Rutine';
-      subEl.textContent = r?.categoryPath?.join(' › ') || 'RS Grenland';
+      subEl.textContent = r?.categoryPath?.join(' › ') || 'Patruljeappen';
       content.innerHTML = renderRoutineDetailView(id);
     } else if (view === 'forms') {
       titleEl.textContent = 'Skjemaer & vedlegg';
@@ -1767,7 +1767,7 @@
       errBox.classList.remove('hidden');
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Registrer og åpne RS Grenland';
+      btn.textContent = 'Registrer og åpne Patruljeappen';
     }
   });
 

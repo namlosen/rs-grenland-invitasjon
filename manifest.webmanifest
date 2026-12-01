@@ -1,6 +1,6 @@
 {
-  "name": "RS Grenland – Rutinesamling",
-  "short_name": "RS Grenland",
+  "name": "Patruljeappen – Rutinesamling",
+  "short_name": "Patruljeappen",
   "description": "Privat invitasjonsportal og offline rutinesamling for Patruljeseksjonen ved Grenland politistasjon.",
   "start_url": "./",
   "scope": "./",
