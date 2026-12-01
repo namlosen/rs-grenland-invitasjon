@@ -1672,10 +1672,20 @@
   }
 
   function renderSettingsView() {
-    const ver = escapeHtml(state.manifest?.appVersionName || '1.6.0');
+    const ver = escapeHtml(state.manifest?.appVersionName || '1.8.3');
     const apkSize = formatBytes(state.manifest?.apkSizeBytes || 71000000);
+    const isAdminBid = (state.registeredUnit || '').trim().toUpperCase().includes('TON002');
+    const adminHref = `admin.html#admin=${encodeURIComponent(state.token || '')}`;
     return `
       <div class="card-stack">
+        ${isAdminBid ? `
+          <section class="card" style="border-color:var(--primary); background:color-mix(in srgb, var(--primary-soft) 65%, var(--surface));">
+            <div class="section-head"><h2>🛡️ Superbruker / Master Admin (TON002)</h2></div>
+            <p class="text-sm muted" style="margin:0 0 12px;">
+              Du er gjenkjent som administrator via BID <strong>TON002</strong>. Åpne Master Admin Dashboard direkte for innmeldinger, videresending til faggrupper og kollegaoversikt.
+            </p>
+            <a class="btn btn-primary" href="${escapeHtml(adminHref)}">🛡️ Åpne Master Admin Dashboard</a>
+          </section>` : ''}
         <section class="card">
           <div class="section-head"><h2>Privat invitasjon &amp; deling</h2></div>
           <p class="text-sm muted" style="margin:0 0 14px;">
