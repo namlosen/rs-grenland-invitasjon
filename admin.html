@@ -13,6 +13,8 @@
       --bg: #f4f7fb; --surface: #ffffff; --subtle: #edf2f8; --border: #d7e0ec;
       --text: #0f172a; --muted: #475569; --primary: #0a355f; --primary-ink: #ffffff;
       --primary-soft: #e3edf8; --accent: #0f766e; --accent-soft: #dcf6f2; --accent-ink: #0a4f4a;
+      --warn: #b45309; --warn-soft: #fef3c7;
+      --purple: #6d28d9; --purple-soft: #ede9fe;
       --gold: #d99b18; --danger: #b91c1c; --danger-soft: #fee2e2;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
     }
@@ -21,6 +23,8 @@
         --bg: #0b1220; --surface: #111b2e; --subtle: #18253d; --border: #263654;
         --text: #eef3fb; --muted: #9fb0c9; --primary: #5ea3f8; --primary-ink: #071324;
         --primary-soft: #162c4d; --accent: #2dd4bf; --accent-soft: #103737; --accent-ink: #99f6e4;
+        --warn: #fbbf24; --warn-soft: #3a290b;
+        --purple: #c4b5fd; --purple-soft: #2a1d4f;
         --danger: #fca5a5; --danger-soft: #3f1821;
       }
     }
@@ -41,13 +45,33 @@
     .brand img { width: 42px; height: 42px; border-radius: 10px; }
     .brand h1 { margin: 0; font-size: 1.15rem; line-height: 1.2; }
     .brand span { font-size: 0.8rem; color: var(--muted); }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 18px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 18px 18px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 20px; box-shadow: var(--shadow); min-width: 0;
     }
     .gate-wrap { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px 16px; }
     .gate-card { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* Main navigation tabs */
+    .main-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 6px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow);
+    }
+    .main-tab {
+      flex: 1 1 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 14px; border-radius: 10px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font: inherit; font-size: 0.92rem; font-weight: 700; cursor: pointer;
+    }
+    .main-tab:hover { background: var(--subtle); color: var(--text); }
+    .main-tab.active { background: var(--primary); color: var(--primary-ink); }
+    .tab-pill {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px;
+      padding: 0 7px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+      background: var(--danger); color: #fff;
+    }
+    .main-tab.active .tab-pill { background: rgba(255,255,255,0.22); color: var(--primary-ink); }
+
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 500px) { .kpi-grid { grid-template-columns: 1fr; } }
@@ -71,10 +95,12 @@
     .btn-danger { background: var(--danger-soft); color: var(--danger); }
     .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 0.8rem; }
 
-    .input {
-      width: 100%; min-height: 42px; padding: 9px 13px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 0.92rem;
+    .input, select.input, textarea.input {
+      width: 100%; min-height: 40px; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 0.9rem;
     }
+    textarea.input { min-height: 82px; resize: vertical; }
+    .field-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
@@ -91,11 +117,14 @@
 
     .badge {
       display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+      font-size: 0.76rem; font-weight: 700; white-space: nowrap;
     }
     .badge-apk { background: var(--accent-soft); color: var(--accent-ink); }
     .badge-web { background: var(--primary-soft); color: var(--primary); }
     .badge-closed { background: var(--subtle); color: var(--muted); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
 
     .qr-grid { display: grid; grid-template-columns: 240px 1fr; gap: 22px; align-items: center; }
     @media (max-width: 720px) { .qr-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
@@ -107,6 +136,30 @@
     .status { font-size: 0.86rem; font-weight: 600; margin-top: 8px; }
     .status.ok { color: var(--accent); }
     .status.err { color: var(--danger); }
+
+    /* Case detail modal */
+    dialog.case-modal {
+      width: min(940px, 95vw); max-height: 92dvh; padding: 0; border: 1px solid var(--border);
+      border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+    }
+    dialog.case-modal::backdrop { background: rgba(7, 16, 30, 0.65); backdrop-filter: blur(4px); }
+    .modal-head {
+      position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 16px 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .modal-body { padding: 18px 20px 26px; display: flex; flex-direction: column; gap: 16px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .meta-box { background: var(--subtle); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 0.86rem; }
+    .meta-box span { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .prose-box { background: var(--subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px; white-space: pre-wrap; font-size: 0.92rem; }
+    .att-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .att-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: var(--subtle);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .att-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; cursor: zoom-in; background: #000; }
+    .workflow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .history-item { border-left: 3px solid var(--primary); padding: 6px 12px; background: var(--subtle); border-radius: 0 10px 10px 0; font-size: 0.85rem; }
 
     @media print {
       body * { visibility: hidden; }
@@ -126,7 +179,7 @@
         <img src="icon.png" alt="Patruljeappen Riksløven" id="gate-emblem" />
         <div>
           <h1>Patruljeappen – Master Admin</h1>
-          <span>Oversikt over nedlastinger, kollegaer og privat QR-invitasjon</span>
+          <span>Innmeldinger, saksbehandling, kollegaoversikt og QR-invitasjon</span>
         </div>
       </div>
       <p style="margin:0; font-size:0.9rem; color:var(--muted);">
@@ -152,114 +205,236 @@
       </div>
       <div class="row">
         <button id="refresh-btn" class="btn btn-outline btn-sm" type="button">↻ Oppdater nå</button>
-        <button id="export-csv-btn" class="btn btn-secondary btn-sm" type="button">⬇ Eksporter Excel (CSV)</button>
         <button id="admin-logout-btn" class="btn btn-danger btn-sm" type="button">Logg ut</button>
       </div>
     </header>
 
     <main class="wrap">
-      <!-- KPI-KORT -->
-      <section class="kpi-grid no-print">
-        <div class="kpi">
-          <span class="kpi-label">Registrerte kollegaer</span>
-          <span id="kpi-total" class="kpi-val">0</span>
-          <span id="kpi-unique" class="kpi-sub">0 unike navn</span>
-        </div>
-        <div class="kpi">
-          <span class="kpi-label">Android APK nedlastinger</span>
-          <span id="kpi-apk" class="kpi-val">0</span>
-          <span id="kpi-android" class="kpi-sub">0 Android-enheter</span>
-        </div>
-        <div class="kpi">
-          <span class="kpi-label">iPhone / iPad (iOS)</span>
-          <span id="kpi-ios" class="kpi-val">0</span>
-          <span class="kpi-sub">Offline web-app / PWA</span>
-        </div>
-        <div class="kpi">
-          <span class="kpi-label">PC / Mac / Nettbrett</span>
-          <span id="kpi-pc" class="kpi-val">0</span>
-          <span id="kpi-last" class="kpi-sub">Ingen aktivitet ennå</span>
-        </div>
-      </section>
+      <!-- HOVEDFANER -->
+      <nav class="main-tabs no-print" aria-label="Admin-seksjoner">
+        <button class="main-tab active" data-main-tab="feedback" type="button">
+          📥 Innmeldinger &amp; forbedringer
+          <span id="tab-badge-feedback" class="tab-pill hidden">0</span>
+        </button>
+        <button class="main-tab" data-main-tab="users" type="button">
+          👥 Kollegaoversikt (nedlastinger)
+        </button>
+        <button class="main-tab" data-main-tab="qr" type="button">
+          ▦ Privat QR-invitasjon
+        </button>
+      </nav>
 
-      <!-- KOLLEGAOVERSIKT -->
-      <section class="card no-print">
-        <div class="row" style="justify-content:space-between; margin-bottom:12px;">
-          <div>
-            <h2 style="margin:0; font-size:1.12rem;">Kollegaer som har registrert seg / lastet ned appen</h2>
-            <span class="kpi-sub">Alle som skanner QR-koden må oppgi fullt navn før tilgang og nedlasting.</span>
+      <!-- ========== FANE 1: INNMELDINGER & FORBEDRINGER ========== -->
+      <div id="panel-feedback" style="display:grid; grid-template-columns:minmax(0, 1fr); gap:18px;">
+        <section class="kpi-grid no-print">
+          <div class="kpi">
+            <span class="kpi-label">Nye / ubehandlede</span>
+            <span id="fb-kpi-new" class="kpi-val" style="color:var(--danger);">0</span>
+            <span id="fb-kpi-crit" class="kpi-sub">0 høy/kritisk prioritet</span>
           </div>
-          <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.84rem; color:var(--muted); cursor:pointer;">
-            <input id="show-archived" type="checkbox" /> Vis arkiverte / testoppføringer
-          </label>
-        </div>
-
-        <div class="row" style="justify-content:space-between;">
-          <div class="chips" id="filter-chips">
-            <button class="chip active" data-filter="all" type="button">Alle</button>
-            <button class="chip" data-filter="apk" type="button">Lastet ned APK</button>
-            <button class="chip" data-filter="android" type="button">Android</button>
-            <button class="chip" data-filter="ios" type="button">iPhone / iPad</button>
-            <button class="chip" data-filter="pc" type="button">PC / Mac</button>
+          <div class="kpi">
+            <span class="kpi-label">Under behandling</span>
+            <span id="fb-kpi-prog" class="kpi-val">0</span>
+            <span class="kpi-sub">Aktivt under arbeid</span>
           </div>
-          <input id="search-users" type="search" class="input" style="max-width:300px;" placeholder="Søk på navn, lag eller enhet…" />
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Fullt navn</th>
-                <th>Lag / BID</th>
-                <th>Plattform &amp; enhet</th>
-                <th>Status</th>
-                <th>Versjon</th>
-                <th>Registrert</th>
-                <th>Handling</th>
-              </tr>
-            </thead>
-            <tbody id="users-tbody">
-              <tr><td colspan="7" style="text-align:center; color:var(--muted); padding:28px;">Laster oversikt…</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- DELBAR PRIVAT QR-INVITASJON (MED RIKSLØVEN) -->
-      <section id="qr-print-section" class="card">
-        <div class="no-print" style="margin-bottom:14px;">
-          <h2 style="margin:0 0 4px; font-size:1.12rem;">Delbar privat QR-invitasjon (for Patruljeseksjonen)</h2>
-          <p style="margin:0; font-size:0.88rem; color:var(--muted);">
-            Lag én Fine-grained nøkkel på <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-grained tokens</a>
-            begrenset til <strong>kun <code>rs-grenland</code></strong> med <strong>Contents: Read-only</strong> + <strong>Issues: Read and write</strong> (for kollegaloggen).
-            Lim den inn under – så kan kollegaene <strong>kun skanne QR-koden og skrive sitt fulle navn</strong>!
-          </p>
-          <div class="row" style="margin-top:12px;">
-            <input id="patrol-tok-input" type="password" class="input" style="flex:1 1 320px;" placeholder="Lim inn Patrulje-nøkkel (github_pat_…) for å generere ferdig QR-kode" autocomplete="new-password" />
-            <button id="toggle-patrol-vis" class="btn btn-outline btn-sm" type="button">Vis</button>
-            <button id="test-patrol-btn" class="btn btn-secondary btn-sm" type="button">Test nøkkel</button>
+          <div class="kpi">
+            <span class="kpi-label">Sendt til faggruppe</span>
+            <span id="fb-kpi-fwd" class="kpi-val" style="color:var(--purple);">0</span>
+            <span class="kpi-sub">Venter på faggruppe/svar</span>
           </div>
-          <div id="patrol-status" class="status"></div>
-        </div>
+          <div class="kpi">
+            <span class="kpi-label">Løst / oppdatert</span>
+            <span id="fb-kpi-done" class="kpi-val" style="color:var(--accent);">0</span>
+            <span id="fb-kpi-total" class="kpi-sub">0 innmeldinger totalt</span>
+          </div>
+        </section>
 
-        <div id="qr-ready-area" class="qr-grid hidden">
-          <div class="qr-box" id="admin-qr-host"></div>
-          <div>
-            <h2 style="margin:0 0 4px; color:var(--primary);">Patruljeappen – Privat invitasjon</h2>
-            <p style="margin:0 0 10px; font-size:0.9rem; color:var(--muted);">
-              Patruljeseksjonen • Fungerer på iPhone, iPad, Android, nettbrett og PC.
-              Mottakeren skanner bare QR-koden, skriver sitt fulle navn og får umiddelbar tilgang (og registreres automatisk i oversikten over).
-            </p>
-            <div class="row no-print">
-              <button id="admin-dl-png" class="btn btn-primary" type="button">⬇ Last ned QR-kort (PNG med Riksløven)</button>
-              <button id="admin-copy-url" class="btn btn-secondary" type="button">📋 Kopier invitasjonslenke</button>
-              <button id="admin-print-qr" class="btn btn-outline" type="button">🖨 Skriv ut A4-plakat</button>
+        <section class="card no-print">
+          <div class="row" style="justify-content:space-between; margin-bottom:12px;">
+            <div>
+              <h2 style="margin:0; font-size:1.12rem;">Innmeldinger fra Patruljeappen (feil, oppdateringer &amp; forslag)</h2>
+              <span class="kpi-sub">Åpne en sak for å se bilder/dokumenter, oppdatere status, svare innsender eller videresende til faggruppe.</span>
+            </div>
+            <button id="export-fb-csv-btn" class="btn btn-secondary btn-sm" type="button">⬇ Eksporter innmeldinger (CSV)</button>
+          </div>
+
+          <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+            <div class="chips" id="fb-status-chips">
+              <button class="chip active" data-fb-status="active" type="button">Alle åpne</button>
+              <button class="chip" data-fb-status="ny" type="button">Nye</button>
+              <button class="chip" data-fb-status="under_behandling" type="button">Under behandling</button>
+              <button class="chip" data-fb-status="sendt_til_faggruppe" type="button">Sendt faggruppe</button>
+              <button class="chip" data-fb-status="lost" type="button">Løst / arkivert</button>
+              <button class="chip" data-fb-status="all" type="button">Alle</button>
             </div>
           </div>
-        </div>
-      </section>
+
+          <div class="row" style="margin-bottom:8px;">
+            <input id="fb-search" type="search" class="input" style="flex:2 1 240px;" placeholder="Søk i tittel, beskrivelse, rutine eller innsender…" />
+            <select id="fb-filter-type" class="input" style="flex:1 1 170px;">
+              <option value="">Alle kategorier</option>
+              <option value="feil_i_rutine">Feil / utdatert i rutine</option>
+              <option value="oppdatering">Ny retningslinje / oppdatering</option>
+              <option value="forbedringsforslag">Forbedringsforslag</option>
+              <option value="nytt_innhold">Nytt tiltakskort / skjema</option>
+              <option value="dod_lenke">Død lenke / manglende vedlegg</option>
+              <option value="teknisk_feil">Teknisk feil i appen</option>
+            </select>
+            <select id="fb-filter-group" class="input" style="flex:1 1 170px;">
+              <option value="">Alle faggrupper</option>
+              <option value="Admin avgjør">Admin avgjør</option>
+              <option value="Patrulje / Operativ">Patrulje / Operativ</option>
+              <option value="Etterforskning">Etterforskning</option>
+              <option value="Trafikk / Vegtrafikk">Trafikk / Vegtrafikk</option>
+              <option value="Våpen / Forvaltning">Våpen / Forvaltning</option>
+              <option value="Krimteknisk">Krimteknisk</option>
+              <option value="Skjema / Maler">Skjema / Maler</option>
+              <option value="HMS / Verneombud">HMS / Verneombud</option>
+              <option value="App / Teknisk">App / Teknisk</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sak</th>
+                  <th>Prioritet</th>
+                  <th>Innmelding &amp; rutine</th>
+                  <th>Faggruppe</th>
+                  <th>Innsender</th>
+                  <th>Status</th>
+                  <th>Mottatt</th>
+                  <th>Handling</th>
+                </tr>
+              </thead>
+              <tbody id="fb-tbody">
+                <tr><td colspan="8" style="text-align:center; color:var(--muted); padding:28px;">Laster innmeldinger…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========== FANE 2: KOLLEGAOVERSIKT (NEDLASTINGER) ========== -->
+      <div id="panel-users" class="hidden" style="display:grid; grid-template-columns:minmax(0, 1fr); gap:18px;">
+        <section class="kpi-grid no-print">
+          <div class="kpi">
+            <span class="kpi-label">Registrerte kollegaer</span>
+            <span id="kpi-total" class="kpi-val">0</span>
+            <span id="kpi-unique" class="kpi-sub">0 unike navn</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Android APK nedlastinger</span>
+            <span id="kpi-apk" class="kpi-val">0</span>
+            <span id="kpi-android" class="kpi-sub">0 Android-enheter</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">iPhone / iPad (iOS)</span>
+            <span id="kpi-ios" class="kpi-val">0</span>
+            <span class="kpi-sub">Offline web-app / PWA</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">PC / Mac / Nettbrett</span>
+            <span id="kpi-pc" class="kpi-val">0</span>
+            <span id="kpi-last" class="kpi-sub">Ingen aktivitet ennå</span>
+          </div>
+        </section>
+
+        <section class="card no-print">
+          <div class="row" style="justify-content:space-between; margin-bottom:12px;">
+            <div>
+              <h2 style="margin:0; font-size:1.12rem;">Kollegaer som har registrert seg / lastet ned appen</h2>
+              <span class="kpi-sub">Alle som skanner QR-koden må oppgi fullt navn før tilgang og nedlasting.</span>
+            </div>
+            <div class="row">
+              <button id="export-csv-btn" class="btn btn-secondary btn-sm" type="button">⬇ Eksporter Excel (CSV)</button>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.84rem; color:var(--muted); cursor:pointer;">
+                <input id="show-archived" type="checkbox" /> Vis arkiverte
+              </label>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content:space-between;">
+            <div class="chips" id="filter-chips">
+              <button class="chip active" data-filter="all" type="button">Alle</button>
+              <button class="chip" data-filter="apk" type="button">Lastet ned APK</button>
+              <button class="chip" data-filter="android" type="button">Android</button>
+              <button class="chip" data-filter="ios" type="button">iPhone / iPad</button>
+              <button class="chip" data-filter="pc" type="button">PC / Mac</button>
+            </div>
+            <input id="search-users" type="search" class="input" style="max-width:300px;" placeholder="Søk på navn, lag eller enhet…" />
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fullt navn</th>
+                  <th>Lag / BID</th>
+                  <th>Plattform &amp; enhet</th>
+                  <th>Status</th>
+                  <th>Versjon</th>
+                  <th>Registrert</th>
+                  <th>Handling</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody">
+                <tr><td colspan="7" style="text-align:center; color:var(--muted); padding:28px;">Laster oversikt…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========== FANE 3: DELBAR PRIVAT QR-INVITASJON ========== -->
+      <div id="panel-qr" class="hidden">
+        <section id="qr-print-section" class="card">
+          <div class="no-print" style="margin-bottom:14px;">
+            <h2 style="margin:0 0 4px; font-size:1.12rem;">Delbar privat QR-invitasjon (for Patruljeseksjonen)</h2>
+            <p style="margin:0; font-size:0.88rem; color:var(--muted);">
+              Bruker Fine-grained nøkkel begrenset til <strong>kun <code>rs-grenland</code></strong> med <strong>Contents: Read-only</strong> + <strong>Issues: Read and write</strong> (brukes både til kollegalogg og Innmeldingsportalen).
+            </p>
+            <div class="row" style="margin-top:12px;">
+              <input id="patrol-tok-input" type="password" class="input" style="flex:1 1 320px;" placeholder="Lim inn Patrulje-nøkkel (github_pat_…) for å generere ferdig QR-kode" autocomplete="new-password" />
+              <button id="toggle-patrol-vis" class="btn btn-outline btn-sm" type="button">Vis</button>
+              <button id="test-patrol-btn" class="btn btn-secondary btn-sm" type="button">Test nøkkel</button>
+            </div>
+            <div id="patrol-status" class="status"></div>
+          </div>
+
+          <div id="qr-ready-area" class="qr-grid hidden">
+            <div class="qr-box" id="admin-qr-host"></div>
+            <div>
+              <h2 style="margin:0 0 4px; color:var(--primary);">Patruljeappen – Privat invitasjon</h2>
+              <p style="margin:0 0 10px; font-size:0.9rem; color:var(--muted);">
+                Patruljeseksjonen • Fungerer på iPhone, iPad, Android, nettbrett og PC.
+                Mottakeren skanner bare QR-koden, skriver sitt fulle navn og får umiddelbar tilgang.
+              </p>
+              <div class="row no-print">
+                <button id="admin-dl-png" class="btn btn-primary" type="button">⬇ Last ned QR-kort (PNG med Riksløven)</button>
+                <button id="admin-copy-url" class="btn btn-secondary" type="button">📋 Kopier invitasjonslenke</button>
+                <button id="admin-print-qr" class="btn btn-outline" type="button">🖨 Skriv ut A4-plakat</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
   </div>
+
+  <!-- DETALJMODAL FOR INNMELDING + VIDERESENDING TIL FAGGRUPPE -->
+  <dialog id="case-modal" class="case-modal">
+    <div class="modal-head">
+      <div>
+        <div id="cm-badges" class="row" style="gap:6px; margin-bottom:6px;"></div>
+        <h2 id="cm-title" style="margin:0; font-size:1.18rem;">Sak</h2>
+        <div id="cm-sub" class="kpi-sub"></div>
+      </div>
+      <button id="cm-close" class="btn btn-outline btn-sm" type="button">✕ Lukk</button>
+    </div>
+    <div id="cm-body" class="modal-body"></div>
+  </dialog>
 
   <script src="qr.js"></script>
   <script>
@@ -269,15 +444,30 @@
       const K_ADMIN = 'rs_grenland_admin_tok_v1';
       const K_PATROL = 'rs_grenland_patrol_tok_v1';
 
-      // Support both online GitHub Pages (icon.png) and local Nokler folder (rs-emblem.png)
       const EMBLEM_SRC = location.protocol === 'file:' ? 'rs-emblem.png' : 'icon.png';
       document.getElementById('gate-emblem').src = EMBLEM_SRC;
       document.getElementById('top-emblem').src = EMBLEM_SRC;
 
+      const STATUS_LABELS = {
+        ny: 'Mottatt (Ny)',
+        under_behandling: 'Under behandling',
+        sendt_til_faggruppe: 'Sendt til faggruppe',
+        lost: 'Løst / oppdatert',
+        avvist: 'Avsluttet',
+      };
+      const FAGGRUPPER = [
+        'Admin avgjør', 'Patrulje / Operativ', 'Etterforskning', 'Trafikk / Vegtrafikk',
+        'Våpen / Forvaltning', 'Krimteknisk', 'Skjema / Maler', 'HMS / Verneombud', 'App / Teknisk',
+      ];
+
       let adminToken = '';
-      let entries = [];
-      let activeFilter = 'all';
+      let userEntries = [];
+      let feedbackCases = [];
+      let activeUserFilter = 'all';
+      let activeFbStatus = 'active';
       let currentInviteUrl = '';
+      let activeCaseNumber = null;
+      let activeModalBlobUrls = [];
 
       function esc(s) {
         return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -288,6 +478,12 @@
         const d = new Date(iso);
         if (isNaN(d.getTime())) return iso;
         return d.toLocaleString('nb-NO', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+      }
+
+      function fmtBytes(b) {
+        if (!b || b <= 0) return '';
+        if (b >= 1048576) return `${(b / 1048576).toFixed(1).replace('.', ',')} MB`;
+        return `${Math.max(1, Math.round(b / 1024))} KB`;
       }
 
       async function ghFetch(path, opts = {}) {
@@ -304,13 +500,23 @@
         return res.json();
       }
 
+      // Main Tabs switching
+      document.querySelectorAll('[data-main-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-main-tab');
+          document.querySelectorAll('[data-main-tab]').forEach((b) => b.classList.toggle('active', b === btn));
+          document.getElementById('panel-feedback').classList.toggle('hidden', target !== 'feedback');
+          document.getElementById('panel-users').classList.toggle('hidden', target !== 'users');
+          document.getElementById('panel-qr').classList.toggle('hidden', target !== 'qr');
+        });
+      });
+
+      // ---------- PARSING USER LOGS ----------
       function parseLogIssue(issue, comments = []) {
         const body = issue.body || '';
         let meta = {};
         const m = body.match(/<!--\s*RS_LOG_JSON\s+(\{[\s\S]*?\})\s*-->/);
-        if (m) {
-          try { meta = JSON.parse(m[1]); } catch {}
-        }
+        if (m) { try { meta = JSON.parse(m[1]); } catch {} }
         const titleName = (issue.title || '').replace(/^\[RS-LOGG\]\s*/i, '').split('•')[0].trim();
         const fullName = meta.fullName || titleName || 'Ukjent';
         const platform = meta.platform || ((issue.title || '').split('•')[1] || 'Ukjent').trim();
@@ -333,64 +539,594 @@
             } catch {}
           }
         }
-
         const platLow = platform.toLowerCase();
         const kind = platLow.includes('android') ? 'android'
           : (platLow.includes('iphone') || platLow.includes('ipad') || platLow.includes('ios')) ? 'ios' : 'pc';
 
         return {
-          issueNumber: issue.number,
-          state: issue.state,
-          fullName,
-          unit,
-          platform,
-          deviceClass,
-          kind,
-          appVersion,
-          apkDownloads,
-          createdAt: meta.timestamp || issue.created_at,
-          lastActivity,
+          issueNumber: issue.number, state: issue.state, fullName, unit, platform, deviceClass, kind,
+          appVersion, apkDownloads, createdAt: meta.timestamp || issue.created_at, lastActivity,
         };
       }
 
-      async function loadLogs() {
+      // ---------- PARSING FEEDBACK CASES ----------
+      function parseFeedbackIssue(issue, comments = []) {
+        const body = issue.body || '';
+        let meta = {};
+        const m = body.match(/<!--\s*RS_FEEDBACK_JSON\s+(\{[\s\S]*?\})\s*-->/);
+        if (m) { try { meta = JSON.parse(m[1]); } catch {} }
+
+        let adminStatus = issue.state === 'closed' ? 'lost' : 'ny';
+        let assignedGroup = meta.suggestedGroup || 'Admin avgjør';
+        let assignedPerson = '';
+        let lastNote = '';
+        let lastPublicReply = '';
+        const adminHistory = [];
+        const rawChunksByAtt = {};
+
+        for (const c of comments) {
+          const cb = c.body || '';
+          const am = cb.match(/<!--\s*RS_ADMIN_EVENT\s+(\{[\s\S]*?\})\s*-->/);
+          if (am) {
+            try {
+              const ev = JSON.parse(am[1]);
+              if (ev.status) adminStatus = ev.status;
+              if (ev.assignedGroup) assignedGroup = ev.assignedGroup;
+              if (typeof ev.assignedPerson === 'string') assignedPerson = ev.assignedPerson;
+              if (ev.note) lastNote = ev.note;
+              if (ev.publicReply) lastPublicReply = ev.publicReply;
+              adminHistory.push({ ...ev, createdAt: ev.timestamp || c.created_at });
+            } catch {}
+            continue;
+          }
+          const cm = cb.match(/<!--\s*RS_ATT_CHUNK\s+(\{[\s\S]*?\})\s*-->/);
+          const dm = cb.match(/<!--\s*RS_ATT_DATA\s+([A-Za-z0-9+/=\s]+?)\s*-->/);
+          if (cm && dm) {
+            try {
+              const info = JSON.parse(cm[1]);
+              const key = info.attId || info.name;
+              if (!rawChunksByAtt[key]) {
+                rawChunksByAtt[key] = {
+                  id: key, name: info.name || 'vedlegg', mime: info.mime || 'application/octet-stream',
+                  kind: info.kind || 'document', sizeBytes: info.sizeBytes || 0,
+                  total: info.total || 1, parts: {},
+                };
+              }
+              rawChunksByAtt[key].parts[info.part || 0] = dm[1].replace(/\s+/g, '');
+            } catch {}
+          }
+        }
+
+        if (issue.state === 'closed' && adminStatus !== 'lost' && adminStatus !== 'avvist') {
+          adminStatus = 'lost';
+        }
+
+        const attachments = Object.values(rawChunksByAtt).map((a) => {
+          let b64 = '';
+          for (let i = 0; i < a.total; i++) b64 += (a.parts[i] || '');
+          return { id: a.id, name: a.name, mime: a.mime, kind: a.kind, sizeBytes: a.sizeBytes, base64: b64 };
+        });
+
+        return {
+          issueNumber: issue.number,
+          issueUrl: issue.html_url,
+          state: issue.state,
+          id: meta.id || `issue-${issue.number}`,
+          type: meta.type || 'feil_i_rutine',
+          typeLabel: meta.typeLabel || 'Innmelding',
+          priority: meta.priority || 'normal',
+          priorityLabel: meta.priorityLabel || 'Normal',
+          title: meta.title || (issue.title || '').replace(/^\[INNMELDING\]\s*(\[[^\]]+\]\s*)?/i, '').trim(),
+          description: meta.description || body.replace(/<!--[\s\S]*?-->/g, '').trim(),
+          suggestedSolution: meta.suggestedSolution || '',
+          routineId: meta.routineId || null,
+          routineTitle: meta.routineTitle || null,
+          categoryPath: meta.categoryPath || '',
+          suggestedGroup: meta.suggestedGroup || 'Admin avgjør',
+          checklist: Array.isArray(meta.checklist) ? meta.checklist : [],
+          reporterName: meta.reporterName || 'Ukjent',
+          reporterUnit: meta.reporterUnit || '',
+          wantFollowUp: meta.wantFollowUp !== false,
+          canBeContacted: meta.canBeContacted !== false,
+          platform: meta.platform || '',
+          appVersion: meta.appVersion || '',
+          contentVersion: meta.contentVersion || '',
+          attachmentCount: attachments.length || meta.attachmentCount || 0,
+          attachments,
+          createdAt: meta.createdAt || issue.created_at,
+          updatedAt: issue.updated_at,
+          adminStatus,
+          assignedGroup,
+          assignedPerson,
+          lastNote,
+          lastPublicReply,
+          adminHistory,
+        };
+      }
+
+      // ---------- LOAD ALL DATA ----------
+      async function loadAllData() {
         const line = document.getElementById('repo-status-line');
-        line.textContent = 'namlosen/rs-grenland • Oppdaterer brukeroversikt…';
-        const showClosed = document.getElementById('show-archived').checked;
-        const issueState = showClosed ? 'all' : 'open';
+        line.textContent = 'namlosen/rs-grenland • Henter innmeldinger og brukerlogg…';
 
         const allIssues = [];
         for (let page = 1; page <= 5; page++) {
-          const batch = await ghFetch(`/issues?state=${issueState}&per_page=100&page=${page}`);
+          const batch = await ghFetch(`/issues?state=all&per_page=100&page=${page}`);
           if (!Array.isArray(batch) || !batch.length) break;
           allIssues.push(...batch);
           if (batch.length < 100) break;
         }
 
-        const logIssues = allIssues.filter(
-          (it) => !it.pull_request && (
-            (it.title || '').startsWith('[RS-LOGG]') ||
-            (it.labels || []).some((l) => l.name === 'brukerlogg')
-          )
+        const isFeedback = (it) => !it.pull_request && (
+          (it.title || '').startsWith('[INNMELDING]') ||
+          (it.labels || []).some((l) => l.name === 'tilbakemelding')
+        );
+        const isUserLog = (it) => !it.pull_request && !isFeedback(it) && (
+          (it.title || '').startsWith('[RS-LOGG]') ||
+          (it.labels || []).some((l) => l.name === 'brukerlogg')
         );
 
-        // Fetch comments only for issues that have comments (fast!)
-        const parsed = await Promise.all(logIssues.map(async (it) => {
-          let comments = [];
-          if (it.comments > 0) {
-            try { comments = await ghFetch(`/issues/${it.number}/comments?per_page=100`); } catch {}
-          }
-          return parseLogIssue(it, comments);
-        }));
+        const fbIssues = allIssues.filter(isFeedback);
+        const showClosedUsers = document.getElementById('show-archived').checked;
+        const logIssues = allIssues.filter((it) => isUserLog(it) && (showClosedUsers || it.state === 'open'));
 
-        parsed.sort((a, b) => (b.lastActivity || '').localeCompare(a.lastActivity || ''));
-        entries = parsed;
+        const [parsedFb, parsedUsers] = await Promise.all([
+          Promise.all(fbIssues.map(async (it) => {
+            let comments = [];
+            if (it.comments > 0) {
+              try { comments = await ghFetch(`/issues/${it.number}/comments?per_page=100`); } catch {}
+            }
+            return parseFeedbackIssue(it, comments);
+          })),
+          Promise.all(logIssues.map(async (it) => {
+            let comments = [];
+            if (it.comments > 0) {
+              try { comments = await ghFetch(`/issues/${it.number}/comments?per_page=100`); } catch {}
+            }
+            return parseLogIssue(it, comments);
+          })),
+        ]);
+
+        parsedFb.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+        parsedUsers.sort((a, b) => (b.lastActivity || '').localeCompare(a.lastActivity || ''));
+        feedbackCases = parsedFb;
+        userEntries = parsedUsers;
+
         line.textContent = `namlosen/rs-grenland • Sist oppdatert ${fmtDateTime(new Date().toISOString())}`;
-        renderDashboard();
+        renderFeedbackDashboard();
+        renderUserDashboard();
+
+        // Refresh open modal if one is currently shown
+        if (activeCaseNumber !== null && document.getElementById('case-modal').open) {
+          const updated = feedbackCases.find((c) => c.issueNumber === activeCaseNumber);
+          if (updated) openCaseModal(updated);
+        }
       }
 
-      function renderDashboard() {
-        const openOnly = entries.filter((e) => e.state === 'open');
+      // ---------- RENDER FEEDBACK INBOX ----------
+      function priorityBadge(p, label) {
+        if (p === 'kritisk') return `<span class="badge badge-danger">● Kritisk</span>`;
+        if (p === 'hoy') return `<span class="badge badge-warn">▲ Høy</span>`;
+        if (p === 'lav') return `<span class="badge badge-closed">Lav</span>`;
+        return `<span class="badge badge-web">${esc(label || 'Normal')}</span>`;
+      }
+
+      function statusBadge(s) {
+        const lbl = STATUS_LABELS[s] || s;
+        if (s === 'ny') return `<span class="badge badge-danger">Ny</span>`;
+        if (s === 'under_behandling') return `<span class="badge badge-warn">Under behandling</span>`;
+        if (s === 'sendt_til_faggruppe') return `<span class="badge badge-purple">Sendt faggruppe</span>`;
+        if (s === 'lost') return `<span class="badge badge-apk">✓ Løst</span>`;
+        return `<span class="badge badge-closed">${esc(lbl)}</span>`;
+      }
+
+      function renderFeedbackDashboard() {
+        const newCount = feedbackCases.filter((c) => c.adminStatus === 'ny').length;
+        const critOpen = feedbackCases.filter((c) => (c.adminStatus !== 'lost' && c.adminStatus !== 'avvist') && (c.priority === 'kritisk' || c.priority === 'hoy')).length;
+        const progCount = feedbackCases.filter((c) => c.adminStatus === 'under_behandling').length;
+        const fwdCount = feedbackCases.filter((c) => c.adminStatus === 'sendt_til_faggruppe').length;
+        const doneCount = feedbackCases.filter((c) => c.adminStatus === 'lost' || c.adminStatus === 'avvist').length;
+
+        document.getElementById('fb-kpi-new').textContent = String(newCount);
+        document.getElementById('fb-kpi-crit').textContent = `${critOpen} høy/kritisk prioritet`;
+        document.getElementById('fb-kpi-prog').textContent = String(progCount);
+        document.getElementById('fb-kpi-fwd').textContent = String(fwdCount);
+        document.getElementById('fb-kpi-done').textContent = String(doneCount);
+        document.getElementById('fb-kpi-total').textContent = `${feedbackCases.length} innmeldinger totalt`;
+
+        const pill = document.getElementById('tab-badge-feedback');
+        if (newCount > 0) { pill.textContent = String(newCount); pill.classList.remove('hidden'); }
+        else { pill.classList.add('hidden'); }
+
+        const q = (document.getElementById('fb-search').value || '').trim().toLowerCase();
+        const fType = document.getElementById('fb-filter-type').value;
+        const fGroup = document.getElementById('fb-filter-group').value;
+
+        const filtered = feedbackCases.filter((c) => {
+          if (activeFbStatus === 'active' && (c.adminStatus === 'lost' || c.adminStatus === 'avvist')) return false;
+          if (activeFbStatus === 'lost' && c.adminStatus !== 'lost' && c.adminStatus !== 'avvist') return false;
+          if (!['active', 'lost', 'all'].includes(activeFbStatus) && c.adminStatus !== activeFbStatus) return false;
+          if (fType && c.type !== fType) return false;
+          if (fGroup && c.assignedGroup !== fGroup) return false;
+          if (q && !`${c.issueNumber} ${c.title} ${c.description} ${c.routineTitle || ''} ${c.reporterName} ${c.assignedGroup} ${c.assignedPerson}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById('fb-tbody');
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:28px;">Ingen innmeldinger matcher filteret ennå.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((c) => `
+          <tr>
+            <td><strong>#${c.issueNumber}</strong></td>
+            <td>${priorityBadge(c.priority, c.priorityLabel)}</td>
+            <td>
+              <div style="font-weight:700;">${esc(c.title)}</div>
+              <div style="font-size:0.8rem; color:var(--muted);">
+                ${esc(c.typeLabel)}${c.routineTitle ? ` • 📄 ${esc(c.routineTitle)}` : ''}${c.attachmentCount > 0 ? ` • 📎 ${c.attachmentCount} vedlegg` : ''}
+              </div>
+            </td>
+            <td>
+              <div>${esc(c.assignedGroup)}</div>
+              ${c.assignedPerson ? `<div style="font-size:0.78rem; color:var(--muted);">${esc(c.assignedPerson)}</div>` : ''}
+            </td>
+            <td>
+              <div>${esc(c.reporterName)}</div>
+              ${c.reporterUnit ? `<div style="font-size:0.78rem; color:var(--muted);">${esc(c.reporterUnit)}</div>` : ''}
+            </td>
+            <td>${statusBadge(c.adminStatus)}</td>
+            <td style="white-space:nowrap;">${esc(fmtDateTime(c.createdAt))}</td>
+            <td><button class="btn btn-primary btn-sm" data-open-case="${c.issueNumber}" type="button">Åpne sak</button></td>
+          </tr>`).join('');
+      }
+
+      // ---------- CASE DETAIL MODAL + FORWARDING TOOLKIT ----------
+      function base64ToBlob(b64, mime) {
+        const bin = atob(b64);
+        const len = bin.length;
+        const arr = new Uint8Array(len);
+        for (let i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+        return new Blob([arr], { type: mime || 'application/octet-stream' });
+      }
+
+      function buildPlainForwardText(c) {
+        return [
+          `PATRULJEAPPEN – INNMELDING #${c.issueNumber}`,
+          `==================================================`,
+          `Tittel: ${c.title}`,
+          `Kategori: ${c.typeLabel}`,
+          `Hastegrad: ${c.priorityLabel}`,
+          `Gjelder rutine: ${c.routineTitle ? `${c.routineTitle}${c.categoryPath ? ` (${c.categoryPath})` : ''}` : 'Generelt / hele appen'}`,
+          `Faggruppe: ${c.assignedGroup}${c.assignedPerson ? ` (${c.assignedPerson})` : ''}`,
+          `Innsender: ${c.reporterName}${c.reporterUnit ? ` (${c.reporterUnit})` : ''}`,
+          `Kan kontaktes: ${c.canBeContacted ? 'Ja' : 'Nei'} • Ønsker tilbakemelding: ${c.wantFollowUp ? 'Ja' : 'Nei'}`,
+          `Mottatt: ${fmtDateTime(c.createdAt)} • App v${c.appVersion || '–'}`,
+          c.checklist.length ? `\nAvkryssede punkter:\n${c.checklist.map((x) => ` - [x] ${x}`).join('\n')}` : '',
+          `\nBESKRIVELSE:\n${c.description}`,
+          c.suggestedSolution ? `\nFORSLAG TIL LØSNING / NY TEKST:\n${c.suggestedSolution}` : '',
+          c.lastNote ? `\nKOMMENTAR FRA ADMINISTRATOR:\n${c.lastNote}` : '',
+          c.attachments.length ? `\nVEDLEGG (${c.attachments.length}):\n${c.attachments.map((a) => ` - ${a.name} (${fmtBytes(a.sizeBytes)})`).join('\n')}\n(Last ned videresendingspakke eller vedleggene fra Admin Dashboard for å legge ved e-posten.)` : '',
+        ].filter(Boolean).join('\n');
+      }
+
+      function downloadForwardingBundleHtml(c) {
+        const attsHtml = c.attachments.map((a) => {
+          const dataUri = `data:${a.mime};base64,${a.base64}`;
+          if (a.kind === 'image') {
+            return `
+              <figure style="margin:0 0 18px; page-break-inside:avoid;">
+                <img src="${dataUri}" alt="${esc(a.name)}" style="max-width:100%; border-radius:10px; border:1px solid #cbd5e1;" />
+                <figcaption style="font-size:12px; color:#475569; margin-top:4px;">${esc(a.name)} (${fmtBytes(a.sizeBytes)}) — <a href="${dataUri}" download="${esc(a.name)}">Last ned originalbilde</a></figcaption>
+              </figure>`;
+          }
+          return `<div style="padding:10px 14px; border:1px solid #cbd5e1; border-radius:10px; margin-bottom:10px;">
+            📄 <strong>${esc(a.name)}</strong> (${fmtBytes(a.sizeBytes)}) —
+            <a href="${dataUri}" download="${esc(a.name)}" style="color:#0a355f; font-weight:700;">Last ned vedlegg</a>
+          </div>`;
+        }).join('');
+
+        const docHtml = `<!DOCTYPE html><html lang="nb"><head><meta charset="utf-8" /><title>Patruljeappen – Sak #${c.issueNumber}</title>
+          <style>
+            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:#0f172a; max-width:860px; margin:28px auto; padding:0 20px; line-height:1.55; }
+            .hdr { background:#0a355f; color:#fff; padding:20px 24px; border-radius:14px; margin-bottom:20px; }
+            .hdr h1 { margin:0 0 4px; font-size:22px; }
+            .grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin-bottom:18px; }
+            .box { background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px 14px; font-size:14px; }
+            .box b { display:block; font-size:11px; text-transform:uppercase; color:#64748b; }
+            .sec { margin:18px 0; }
+            .sec h2 { font-size:15px; color:#0a355f; border-bottom:2px solid #e2e8f0; padding-bottom:4px; }
+            .prose { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px; white-space:pre-wrap; }
+            @media print { .no-print { display:none; } }
+          </style></head><body>
+          <div class="no-print" style="text-align:right; margin-bottom:10px;"><button onclick="window.print()" style="padding:8px 14px; background:#0a355f; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:700;">🖨 Skriv ut / Lagre som PDF</button></div>
+          <div class="hdr">
+            <div style="font-size:12px; opacity:0.85;">PATRULJEAPPEN • VIDERESENDT SAK TIL FAGGRUPPE</div>
+            <h1>Sak #${c.issueNumber}: ${esc(c.title)}</h1>
+            <div style="font-size:13px; opacity:0.9;">${esc(c.typeLabel)} • Prioritet: ${esc(c.priorityLabel)} • Mottatt ${esc(fmtDateTime(c.createdAt))}</div>
+          </div>
+          <div class="grid">
+            <div class="box"><b>Gjelder rutine</b>${esc(c.routineTitle || 'Generelt / hele appen')}${c.categoryPath ? `<br><small>${esc(c.categoryPath)}</small>` : ''}</div>
+            <div class="box"><b>Faggruppe / mottaker</b>${esc(c.assignedGroup)}${c.assignedPerson ? `<br><small>${esc(c.assignedPerson)}</small>` : ''}</div>
+            <div class="box"><b>Innsender</b>${esc(c.reporterName)}${c.reporterUnit ? ` (${esc(c.reporterUnit)})` : ''}<br><small>Kan kontaktes: ${c.canBeContacted ? 'Ja' : 'Nei'} • Tilbakemelding: ${c.wantFollowUp ? 'Ja' : 'Nei'}</small></div>
+            <div class="box"><b>Teknisk kilde</b>App v${esc(c.appVersion || '–')} • ${esc(c.platform || '–')}</div>
+          </div>
+          ${c.checklist.length ? `<div class="sec"><h2>Avkryssede punkter</h2><ul>${c.checklist.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+          <div class="sec"><h2>Beskrivelse</h2><div class="prose">${esc(c.description)}</div></div>
+          ${c.suggestedSolution ? `<div class="sec"><h2>Forslag til løsning / oppdatert tekst</h2><div class="prose">${esc(c.suggestedSolution)}</div></div>` : ''}
+          ${c.lastNote ? `<div class="sec"><h2>Kommentar fra administrator</h2><div class="prose">${esc(c.lastNote)}</div></div>` : ''}
+          ${c.attachments.length ? `<div class="sec"><h2>Vedlegg (${c.attachments.length})</h2>${attsHtml}</div>` : ''}
+          </body></html>`;
+
+        const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = u;
+        a.download = `Patruljeappen-Sak-${c.issueNumber}.html`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 30000);
+      }
+
+      function clearModalBlobs() {
+        activeModalBlobUrls.forEach((u) => URL.revokeObjectURL(u));
+        activeModalBlobUrls = [];
+      }
+
+      function openCaseModal(c) {
+        clearModalBlobs();
+        activeCaseNumber = c.issueNumber;
+        document.getElementById('cm-badges').innerHTML = `
+          <span class="badge badge-closed">#${c.issueNumber}</span>
+          ${priorityBadge(c.priority, c.priorityLabel)}
+          ${statusBadge(c.adminStatus)}
+          <span class="badge badge-web">${esc(c.typeLabel)}</span>`;
+        document.getElementById('cm-title').textContent = c.title;
+        document.getElementById('cm-sub').textContent = `Innsendt av ${c.reporterName}${c.reporterUnit ? ` (${c.reporterUnit})` : ''} • ${fmtDateTime(c.createdAt)}`;
+
+        const attCardsHtml = c.attachments.map((a) => {
+          let url = '';
+          try {
+            const blob = base64ToBlob(a.base64, a.mime);
+            url = URL.createObjectURL(blob);
+            activeModalBlobUrls.push(url);
+          } catch {}
+          return `
+            <div class="att-card">
+              ${a.kind === 'image' && url ? `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${esc(a.name)}" /></a>` : `<div style="font-size:2rem; text-align:center; padding:18px 0;">📄</div>`}
+              <div style="font-weight:700; font-size:0.84rem; word-break:break-word;">${esc(a.name)}</div>
+              <div class="kpi-sub">${a.kind === 'image' ? 'Bilde' : 'Dokument'} • ${fmtBytes(a.sizeBytes)}</div>
+              ${url ? `<a class="btn btn-secondary btn-sm" href="${url}" download="${esc(a.name)}">⬇ Last ned</a>` : `<span class="kpi-sub">Kunne ikke dekode</span>`}
+            </div>`;
+        }).join('');
+
+        const bodyEl = document.getElementById('cm-body');
+        bodyEl.innerHTML = `
+          <div class="detail-grid">
+            <div class="meta-box"><span>Gjelder rutine</span>${esc(c.routineTitle || 'Generelt / hele appen')}${c.categoryPath ? `<div class="kpi-sub">${esc(c.categoryPath)}</div>` : ''}</div>
+            <div class="meta-box"><span>Innsender &amp; kontakt</span>${esc(c.reporterName)}${c.reporterUnit ? ` (${esc(c.reporterUnit)})` : ''}<div class="kpi-sub">Ønsker svar: ${c.wantFollowUp ? 'Ja' : 'Nei'} • Kan kontaktes: ${c.canBeContacted ? 'Ja' : 'Nei'}</div></div>
+            <div class="meta-box"><span>Enhet &amp; versjon</span>${esc(c.platform || 'Ikke oppgitt')}<div class="kpi-sub">App v${esc(c.appVersion || '–')} • Innhold ${esc(c.contentVersion || '–')}</div></div>
+          </div>
+
+          ${c.checklist.length ? `
+            <div>
+              <div class="field-label">Avkryssede punkter</div>
+              <div class="chips">${c.checklist.map((x) => `<span class="badge badge-web">✓ ${esc(x)}</span>`).join('')}</div>
+            </div>` : ''}
+
+          <div>
+            <div class="field-label">Beskrivelse</div>
+            <div class="prose-box">${esc(c.description)}</div>
+          </div>
+
+          ${c.suggestedSolution ? `
+            <div>
+              <div class="field-label">Forslag til løsning / oppdatert tekst</div>
+              <div class="prose-box">${esc(c.suggestedSolution)}</div>
+            </div>` : ''}
+
+          <div>
+            <div class="field-label">Vedlegg (${c.attachments.length})</div>
+            ${c.attachments.length ? `<div class="att-grid">${attCardsHtml}</div>` : `<div class="kpi-sub">Ingen bilder eller dokumenter vedlagt.</div>`}
+          </div>
+
+          <!-- VIDERESENDING TIL FAGGRUPPE / PERSON -->
+          <div class="card" style="padding:16px; background:var(--subtle); box-shadow:none;">
+            <h3 style="margin:0 0 8px; font-size:1rem;">🚀 Videresend sak til faggruppe eller fagperson</h3>
+            <div class="row" style="margin-bottom:10px;">
+              <input id="cm-fwd-email" type="email" class="input" style="flex:1 1 240px;" placeholder="E-post til mottaker / faggruppe (valgfritt, f.eks. faggruppe@politiet.no)" value="" />
+            </div>
+            <div class="row">
+              <button id="cm-fwd-mailto" class="btn btn-primary btn-sm" type="button">✉️ Åpne ferdig e-postutkast</button>
+              <button id="cm-fwd-copy" class="btn btn-secondary btn-sm" type="button">📋 Kopier sak (Teams / e-post)</button>
+              <button id="cm-fwd-html" class="btn btn-outline btn-sm" type="button">📄 Last ned videresendingspakke (HTML / PDF-klar)</button>
+            </div>
+            <div id="cm-fwd-msg" class="status ok hidden"></div>
+          </div>
+
+          <!-- ADMIN SAKSBEHANDLING -->
+          <div class="card" style="padding:16px; box-shadow:none;">
+            <h3 style="margin:0 0 10px; font-size:1rem;">🛠️ Saksbehandling &amp; tilbakemelding til innsender</h3>
+            <div class="workflow-grid" style="margin-bottom:10px;">
+              <div>
+                <label class="field-label" for="cm-status">Status</label>
+                <select id="cm-status" class="input">
+                  ${Object.entries(STATUS_LABELS).map(([k, lbl]) => `<option value="${k}"${c.adminStatus === k ? ' selected' : ''}>${esc(lbl)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="cm-group">Faggruppe</label>
+                <select id="cm-group" class="input">
+                  ${FAGGRUPPER.map((g) => `<option value="${esc(g)}"${c.assignedGroup === g ? ' selected' : ''}>${esc(g)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="cm-person">Ansvarlig person / mottaker</label>
+                <input id="cm-person" type="text" class="input" value="${esc(c.assignedPerson)}" placeholder="F.eks. Ola Hansen (Trafikk)" />
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <label class="field-label" for="cm-note">Internt admin-notat (kun synlig i Admin Dashboard)</label>
+              <textarea id="cm-note" class="input" placeholder="Noter oppfølging, hvem saken er sendt til, frist e.l.">${esc(c.lastNote)}</textarea>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label class="field-label" for="cm-public-reply">Tilbakemelding til innsender (synlig i kollegaens «Mine saker» i appen)</label>
+              <textarea id="cm-public-reply" class="input" placeholder="F.eks. Takk! Saken er videresendt til faggruppe Trafikk og oppdateres i neste versjon.">${esc(c.lastPublicReply)}</textarea>
+            </div>
+            <div class="row" style="justify-content:space-between;">
+              <span id="cm-save-status" class="status" style="margin:0;"></span>
+              <button id="cm-save-btn" class="btn btn-primary" type="button">💾 Lagre oppdatering</button>
+            </div>
+          </div>
+
+          ${c.adminHistory.length ? `
+            <div>
+              <div class="field-label">Behandlingshistorikk (${c.adminHistory.length})</div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                ${c.adminHistory.slice().reverse().map((h) => `
+                  <div class="history-item">
+                    <strong>${esc(STATUS_LABELS[h.status] || h.status)}</strong>
+                    ${h.assignedGroup ? ` • Faggruppe: <strong>${esc(h.assignedGroup)}</strong>` : ''}
+                    ${h.assignedPerson ? ` (${esc(h.assignedPerson)})` : ''}
+                    <span class="kpi-sub"> • ${esc(fmtDateTime(h.createdAt))}</span>
+                    ${h.note ? `<div style="margin-top:3px;">Notat: ${esc(h.note)}</div>` : ''}
+                    ${h.publicReply ? `<div style="margin-top:3px; color:var(--accent);">Svar til innsender: ${esc(h.publicReply)}</div>` : ''}
+                  </div>`).join('')}
+              </div>
+            </div>` : ''}
+        `;
+
+        // Wire forwarding buttons
+        const fwdMsg = document.getElementById('cm-fwd-msg');
+        document.getElementById('cm-fwd-copy').addEventListener('click', () => {
+          navigator.clipboard?.writeText(buildPlainForwardText(c)).then(() => {
+            fwdMsg.textContent = '✓ Saken er kopiert til utklippstavlen – klar til å limes inn i Teams eller e-post!';
+            fwdMsg.classList.remove('hidden');
+          });
+        });
+        document.getElementById('cm-fwd-html').addEventListener('click', () => {
+          downloadForwardingBundleHtml(c);
+          fwdMsg.textContent = '✓ Videresendingspakke lastet ned (åpne i nettleser for PDF-utskrift eller legg ved i e-post).';
+          fwdMsg.classList.remove('hidden');
+        });
+        document.getElementById('cm-fwd-mailto').addEventListener('click', () => {
+          const to = encodeURIComponent((document.getElementById('cm-fwd-email').value || '').trim());
+          const subj = encodeURIComponent(`[Patruljeappen #${c.issueNumber}] ${c.typeLabel}: ${c.title}`);
+          const body = encodeURIComponent(buildPlainForwardText(c));
+          window.location.href = `mailto:${to}?subject=${subj}&body=${body}`;
+          if (document.getElementById('cm-status').value === 'ny') {
+            document.getElementById('cm-status').value = 'sendt_til_faggruppe';
+          }
+          fwdMsg.textContent = '✓ E-postutkast åpnet! Husk å trykke «Lagre oppdatering» under for å logge at saken ble sendt til faggruppe.';
+          fwdMsg.classList.remove('hidden');
+        });
+
+        // Wire save admin update
+        document.getElementById('cm-save-btn').addEventListener('click', async () => {
+          const saveBtn = document.getElementById('cm-save-btn');
+          const statusEl = document.getElementById('cm-save-status');
+          const newStatus = document.getElementById('cm-status').value;
+          const newGroup = document.getElementById('cm-group').value;
+          const newPerson = document.getElementById('cm-person').value.trim();
+          const newNote = document.getElementById('cm-note').value.trim();
+          const newPublicReply = document.getElementById('cm-public-reply').value.trim();
+
+          saveBtn.disabled = true;
+          statusEl.className = 'status';
+          statusEl.textContent = 'Lagrer…';
+          try {
+            const ev = {
+              status: newStatus,
+              assignedGroup: newGroup,
+              assignedPerson: newPerson,
+              note: newNote,
+              publicReply: newPublicReply,
+              timestamp: new Date().toISOString(),
+            };
+            const md = [
+              `**Admin-oppdatering:** Status: **${STATUS_LABELS[newStatus] || newStatus}** • Faggruppe: **${newGroup}**${newPerson ? ` (${newPerson})` : ''}`,
+              newNote ? `> Internt notat: ${newNote}` : null,
+              newPublicReply ? `> Svar til innsender: ${newPublicReply}` : null,
+              `<!-- RS_ADMIN_EVENT ${JSON.stringify(ev)} -->`,
+            ].filter(Boolean).join('\n');
+
+            await ghFetch(`/issues/${c.issueNumber}/comments`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ body: md }),
+            });
+
+            const wantIssueState = (newStatus === 'lost' || newStatus === 'avvist') ? 'closed' : 'open';
+            if (wantIssueState !== c.state) {
+              await ghFetch(`/issues/${c.issueNumber}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ state: wantIssueState }),
+              });
+            }
+
+            statusEl.className = 'status ok';
+            statusEl.textContent = '✓ Oppdatert og lagret!';
+            await loadAllData();
+          } catch (err) {
+            statusEl.className = 'status err';
+            statusEl.textContent = 'Feil ved lagring: ' + err.message;
+          } finally {
+            saveBtn.disabled = false;
+          }
+        });
+
+        const modal = document.getElementById('case-modal');
+        if (!modal.open) modal.showModal();
+      }
+
+      document.getElementById('cm-close').addEventListener('click', () => {
+        clearModalBlobs();
+        activeCaseNumber = null;
+        document.getElementById('case-modal').close();
+      });
+
+      document.getElementById('fb-tbody').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-open-case]');
+        if (!btn) return;
+        const num = Number(btn.getAttribute('data-open-case'));
+        const found = feedbackCases.find((c) => c.issueNumber === num);
+        if (found) openCaseModal(found);
+      });
+
+      // Feedback filters & CSV export
+      document.getElementById('fb-status-chips').addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-fb-status]');
+        if (!chip) return;
+        activeFbStatus = chip.getAttribute('data-fb-status');
+        document.querySelectorAll('#fb-status-chips .chip').forEach((c) => c.classList.toggle('active', c === chip));
+        renderFeedbackDashboard();
+      });
+      document.getElementById('fb-search').addEventListener('input', renderFeedbackDashboard);
+      document.getElementById('fb-filter-type').addEventListener('change', renderFeedbackDashboard);
+      document.getElementById('fb-filter-group').addEventListener('change', renderFeedbackDashboard);
+
+      document.getElementById('export-fb-csv-btn').addEventListener('click', () => {
+        const rows = [['Sak #', 'Status', 'Prioritet', 'Kategori', 'Tittel', 'Rutine', 'Faggruppe', 'Ansvarlig', 'Innsender', 'Lag/BID', 'Beskrivelse', 'Forslag', 'Sjekkliste', 'Vedlegg', 'Mottatt']];
+        for (const c of feedbackCases) {
+          rows.push([
+            String(c.issueNumber), STATUS_LABELS[c.adminStatus] || c.adminStatus, c.priorityLabel, c.typeLabel,
+            c.title, c.routineTitle || 'Generelt', c.assignedGroup, c.assignedPerson, c.reporterName, c.reporterUnit,
+            c.description, c.suggestedSolution, c.checklist.join(' | '), String(c.attachmentCount), fmtDateTime(c.createdAt),
+          ]);
+        }
+        const csv = '\uFEFF' + rows.map((r) => r.map((v) => `"${String(v || '').replace(/"/g, '""')}"`).join(';')).join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = u; a.download = `Patruljeappen-Innmeldinger-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 20000);
+      });
+
+      // ---------- RENDER USERS DASHBOARD ----------
+      function renderUserDashboard() {
+        const openOnly = userEntries.filter((e) => e.state === 'open');
         const uniqueNames = new Set(openOnly.map((e) => e.fullName.toLowerCase()));
         const apkCount = openOnly.filter((e) => e.apkDownloads > 0).length;
         const androidCount = openOnly.filter((e) => e.kind === 'android').length;
@@ -406,11 +1142,11 @@
         document.getElementById('kpi-last').textContent = openOnly.length ? `Siste: ${fmtDateTime(openOnly[0].lastActivity)}` : 'Ingen aktivitet ennå';
 
         const q = (document.getElementById('search-users').value || '').trim().toLowerCase();
-        const filtered = entries.filter((e) => {
-          if (activeFilter === 'apk' && e.apkDownloads <= 0) return false;
-          if (activeFilter === 'android' && e.kind !== 'android') return false;
-          if (activeFilter === 'ios' && e.kind !== 'ios') return false;
-          if (activeFilter === 'pc' && e.kind !== 'pc') return false;
+        const filtered = userEntries.filter((e) => {
+          if (activeUserFilter === 'apk' && e.apkDownloads <= 0) return false;
+          if (activeUserFilter === 'android' && e.kind !== 'android') return false;
+          if (activeUserFilter === 'ios' && e.kind !== 'ios') return false;
+          if (activeUserFilter === 'pc' && e.kind !== 'pc') return false;
           if (q && !`${e.fullName} ${e.unit} ${e.platform} ${e.appVersion}`.toLowerCase().includes(q)) return false;
           return true;
         });
@@ -422,7 +1158,7 @@
         }
 
         tbody.innerHTML = filtered.map((e) => {
-          const statusBadge = e.state === 'closed'
+          const st = e.state === 'closed'
             ? `<span class="badge badge-closed">Arkivert</span>`
             : e.apkDownloads > 0
               ? `<span class="badge badge-apk">✓ Lastet ned APK${e.apkDownloads > 1 ? ` (${e.apkDownloads}×)` : ''}</span>`
@@ -432,7 +1168,7 @@
             <td><strong>${esc(e.fullName)}</strong></td>
             <td>${esc(e.unit || '–')}</td>
             <td>${esc(e.platform)}${e.deviceClass ? ` <span style="color:var(--muted);font-size:0.8rem;">(${esc(e.deviceClass)})</span>` : ''}</td>
-            <td>${statusBadge}</td>
+            <td>${st}</td>
             <td>${e.appVersion ? `v${esc(e.appVersion)}` : '–'}</td>
             <td>${esc(fmtDateTime(e.createdAt))}</td>
             <td><button class="btn btn-outline btn-sm" data-toggle-issue="${e.issueNumber}" data-next-state="${e.state === 'open' ? 'closed' : 'open'}" type="button">${toggleLabel}</button></td>
@@ -440,7 +1176,6 @@
         }).join('');
       }
 
-      // Archive / Reopen entry
       document.addEventListener('click', async (ev) => {
         const btn = ev.target.closest('[data-toggle-issue]');
         if (!btn) return;
@@ -453,17 +1188,16 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ state: nextState }),
           });
-          await loadLogs();
+          await loadAllData();
         } catch (err) {
           alert('Kunne ikke oppdatere oppføring: ' + err.message);
           btn.disabled = false;
         }
       });
 
-      // CSV export (UTF-8 BOM + semicolon for Norwegian Excel)
       document.getElementById('export-csv-btn').addEventListener('click', () => {
         const rows = [['Fullt navn', 'Lag / BID', 'Plattform', 'Enhetstype', 'APK-nedlastinger', 'Versjon', 'Registrert', 'Siste aktivitet', 'Status']];
-        for (const e of entries) {
+        for (const e of userEntries) {
           rows.push([
             e.fullName, e.unit, e.platform, e.deviceClass, String(e.apkDownloads),
             e.appVersion ? `v${e.appVersion}` : '', fmtDateTime(e.createdAt), fmtDateTime(e.lastActivity),
@@ -474,25 +1208,23 @@
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
         const u = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = u;
-        a.download = `RS-Grenland-Kollegaoversikt-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.href = u; a.download = `Patruljeappen-Kollegaoversikt-${new Date().toISOString().slice(0, 10)}.csv`;
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(u), 20000);
       });
 
-      // Filter chips & search
       document.getElementById('filter-chips').addEventListener('click', (e) => {
         const chip = e.target.closest('[data-filter]');
         if (!chip) return;
-        activeFilter = chip.getAttribute('data-filter');
+        activeUserFilter = chip.getAttribute('data-filter');
         document.querySelectorAll('#filter-chips .chip').forEach((c) => c.classList.toggle('active', c === chip));
-        renderDashboard();
+        renderUserDashboard();
       });
-      document.getElementById('search-users').addEventListener('input', renderDashboard);
-      document.getElementById('show-archived').addEventListener('change', loadLogs);
-      document.getElementById('refresh-btn').addEventListener('click', loadLogs);
+      document.getElementById('search-users').addEventListener('input', renderUserDashboard);
+      document.getElementById('show-archived').addEventListener('change', loadAllData);
+      document.getElementById('refresh-btn').addEventListener('click', loadAllData);
 
-      // QR Generator section
+      // ---------- QR GENERATOR ----------
       const patrolInput = document.getElementById('patrol-tok-input');
       const patrolStatus = document.getElementById('patrol-status');
       const qrReadyArea = document.getElementById('qr-ready-area');
@@ -528,17 +1260,17 @@
       document.getElementById('test-patrol-btn').addEventListener('click', async () => {
         const tok = (patrolInput.value || '').trim();
         if (!tok) { patrolStatus.className = 'status err'; patrolStatus.textContent = 'Lim inn Patrulje-nøkkel først.'; return; }
-        patrolStatus.className = 'status'; patrolStatus.textContent = 'Tester lesetilgang og loggtilgang…';
+        patrolStatus.className = 'status'; patrolStatus.textContent = 'Tester lesetilgang og innmeldingstilgang…';
         try {
           const r1 = await fetch(`${API_BASE}/git/trees/distribusjon`, { headers: { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json' } });
           const r2 = await fetch(`${API_BASE}/issues?per_page=1`, { headers: { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json' } });
           if (r1.ok && r2.ok) {
             patrolStatus.className = 'status ok';
-            patrolStatus.textContent = '✓ Bekreftet! Nøkkelen kan hente app/rutiner og logge kolleganavn. QR-koden er klar til deling!';
+            patrolStatus.textContent = '✓ Bekreftet! Nøkkelen støtter app-nedlasting, kollegalogg og Innmeldingsportalen.';
             renderPatrolQr();
           } else {
             patrolStatus.className = 'status err';
-            patrolStatus.textContent = `✗ Mangler rettighet (innhold: HTTP ${r1.status}, logg: HTTP ${r2.status}). Velg Contents: Read-only + Issues: Read and write på rs-grenland.`;
+            patrolStatus.textContent = `✗ Mangler rettighet (innhold: HTTP ${r1.status}, issues: HTTP ${r2.status}).`;
           }
         } catch (err) {
           patrolStatus.className = 'status err';
@@ -606,12 +1338,12 @@
           ctx.fillText('2. Android: Last ned APK  •  iPhone/iPad/PC: Åpnes direkte som offline-app', W / 2, 1300);
           ctx.fillStyle = '#64748B';
           ctx.font = '500 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-          ctx.fillText('Privat tilgangsinvitasjon • Kun for intern deling på Patruljeseksjonen', W / 2, 1368);
+          ctx.fillText('Privat tilgangsinvitasjon • Kun for intern deling', W / 2, 1368);
 
           canvas.toBlob((blob) => {
             const u = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = u; a.download = 'RS-Grenland-Privat-Invitasjon-QR.png';
+            a.href = u; a.download = 'Patruljeappen-Privat-Invitasjon-QR.png';
             document.body.appendChild(a); a.click(); a.remove();
             setTimeout(() => URL.revokeObjectURL(u), 30000);
           }, 'image/png');
@@ -622,16 +1354,16 @@
         img.src = EMBLEM_SRC;
       });
 
-      // Admin login & bootstrap
+      // ---------- ADMIN LOGIN ----------
       async function startAdmin(tok) {
         adminToken = tok.trim();
-        await ghFetch(''); // verify repo access
+        await ghFetch('');
         localStorage.setItem(K_ADMIN, adminToken);
         document.getElementById('admin-gate').classList.add('hidden');
         document.getElementById('admin-app').classList.remove('hidden');
         const savedPatrol = localStorage.getItem(K_PATROL) || '';
         if (savedPatrol) { patrolInput.value = savedPatrol; renderPatrolQr(); }
-        await loadLogs();
+        await loadAllData();
       }
 
       document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
@@ -658,7 +1390,6 @@
       });
 
       (async () => {
-        // Support auto-login from local APNE-ADMIN-DASHBOARD.bat via #admin=<token> (immediately scrubbed!)
         const hm = (location.hash || '').match(/[#&]admin=([^&\s]+)/i);
         if (hm) {
           const t = decodeURIComponent(hm[1]);
